@@ -1,0 +1,7 @@
+__pycache__/
+*.py[cod]
+assistant_notes.txt
+gui_old.py
+main_backup.py
+.venv/
+venv/
