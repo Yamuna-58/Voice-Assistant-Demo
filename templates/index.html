@@ -5,709 +5,479 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>AI Voice Assistant</title>
-
 <style>
-:root{--ink:#172033;--muted:#65718a;--line:#e5eaf3;--blue:#4f46e5;--bg:#f5f7fc}
+:root{--blue:#5145e5;--dark:#172033;--muted:#718096;--bg:#f4f6fc;--line:#e5e9f2;--white:#fff;--green:#159b69}
 *{box-sizing:border-box}
-body{margin:0;background:var(--bg);font-family:Inter,Segoe UI,Arial,sans-serif;color:var(--ink)}
-header{background:linear-gradient(120deg,#22245c,#4f46e5);color:white;padding:28px max(22px,calc((100% - 1120px)/2))}
-header h1{margin:0 0 6px;font-size:28px}
-header p{margin:0;color:#e1e4ff}
-main{max-width:1120px;margin:24px auto;padding:0 18px;display:grid;grid-template-columns:300px 1fr;gap:18px}
-.panel,.card{background:white;border:1px solid var(--line);border-radius:16px;padding:18px;box-shadow:0 5px 22px #26345a0b}
-nav{display:grid;gap:8px}
-nav button,.btn{border:0;border-radius:10px;padding:12px 14px;background:#eef0ff;color:#302e80;font-weight:650;cursor:pointer;text-align:left}
-nav button.active,.btn.primary{background:var(--blue);color:white}
+body{margin:0;background:var(--bg);font-family:Arial,sans-serif;color:var(--dark)}
+header{background:#fff;border-bottom:1px solid var(--line);padding:15px 22px;display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;z-index:5}
+.brand{font-size:21px;font-weight:800;color:var(--blue)}
+header small{color:var(--muted)}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+nav{width:235px;background:#fff;border-right:1px solid var(--line);padding:15px 10px;flex-shrink:0}
+nav button{display:block;width:100%;border:0;background:transparent;text-align:left;padding:12px;border-radius:9px;margin:3px 0;color:#44506a;cursor:pointer;font-size:14px}
+nav button:hover,nav button.active{background:#eeedff;color:var(--blue);font-weight:bold}
+main{padding:25px;width:100%;max-width:1250px;margin:auto}
+.page{display:none}.page.active{display:block}
+h1{font-size:26px;margin:0 0 8px}h2{font-size:19px;margin-top:0}
+.sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:15px;margin:18px 0}
+.card{background:#fff;border:1px solid var(--line);border-radius:13px;padding:18px;margin-bottom:15px}
+.metric{font-size:29px;font-weight:800;color:var(--blue);margin:10px 0}
+.metric-label{color:var(--muted);font-size:13px}
+button,.btn{background:var(--blue);color:#fff;border:0;border-radius:8px;padding:10px 15px;cursor:pointer;font-weight:600}
+button.secondary{background:#eeedff;color:var(--blue)}
+button.green{background:var(--green)}
+button.red{background:#d94848}
 button:disabled{opacity:.5;cursor:not-allowed}
-.content{display:grid;gap:16px}
-.hero{text-align:center;padding:24px}
-.mic{width:84px;height:84px;border-radius:50%;border:0;background:#4f46e5;color:white;font-size:34px;cursor:pointer;box-shadow:0 10px 28px #4f46e544}
-.status{color:var(--muted);font-size:14px;margin:12px 0}
-.row{display:flex;gap:8px;flex-wrap:wrap}
-.row input{flex:1;min-width:160px}
-input,select,textarea{width:100%;padding:11px 12px;border:1px solid #d8deea;border-radius:9px;font:inherit;margin:6px 0 12px;background:white}
-label{font-weight:650;font-size:14px}
-h2{font-size:19px;margin:0 0 14px}
-h3{font-size:16px;margin:12px 0 6px}
-.muted{color:var(--muted);font-size:13px}
-.hidden{display:none!important}
-#log{max-height:210px;overflow:auto;display:grid;gap:8px}
-.bubble{padding:10px 12px;border-radius:10px;background:#f3f5fb;font-size:14px}
-.bubble.user{background:#eef0ff}
-ul{padding-left:20px}
-.result{padding:12px;background:#f6f7ff;border-radius:10px;margin-top:10px}
-.result a{color:#4338ca;word-break:break-all}
-.feature-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
-.full{grid-column:1/-1}
-.question{padding:12px;background:#f7f8fc;border-radius:10px;margin:10px 0}
-.question label{display:block;font-weight:400;margin:7px 0}
-footer{text-align:center;color:var(--muted);padding:24px;font-size:13px}
-@media(max-width:760px){
-main{grid-template-columns:1fr}
-nav{grid-template-columns:repeat(2,1fr)}
-.feature-grid{grid-template-columns:1fr}
-.full{grid-column:auto}
-}
+input,textarea,select{width:100%;padding:11px;border:1px solid #dce1ec;border-radius:8px;margin:7px 0 13px;font:14px Arial;background:#fff;color:var(--dark)}
+textarea{min-height:95px;resize:vertical}
+label{font-size:13px;font-weight:700;color:#46516a}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.row>*{flex:1}
+.output{background:#f5f6ff;border:1px solid #e2e4fa;border-radius:9px;padding:14px;margin-top:12px;white-space:pre-wrap;line-height:1.6;overflow-wrap:anywhere}
+.category{margin:15px 0}.category h3{font-size:15px;margin:0 0 9px}
+.pills{display:flex;flex-wrap:wrap;gap:8px}
+.pills button{font-size:12px;padding:8px 11px}
+.chatbox{height:310px;overflow-y:auto;background:#f8f9fd;border:1px solid var(--line);padding:12px;border-radius:10px;margin-bottom:12px}
+.msg{padding:10px 13px;border-radius:12px;margin:8px 0;max-width:90%;white-space:pre-wrap;line-height:1.5}
+.user{background:#e8e7ff;margin-left:auto}.bot{background:#fff;border:1px solid var(--line)}
+.progress{height:9px;background:#e9ebf3;border-radius:20px;overflow:hidden}
+.progress span{display:block;height:100%;background:var(--green);width:0}
+.question{padding:14px;border:1px solid var(--line);border-radius:10px;margin:12px 0}
+.question label{display:block;font-weight:400;margin:9px 0;cursor:pointer}
+.small{font-size:12px;color:var(--muted)}
+.hidden{display:none}
+footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
+@media(max-width:750px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav button{min-width:125px;font-size:12px}main{padding:15px}header{padding:12px}}
 </style>
 </head>
-
 <body>
-
 <header>
-<h1>🎙️ AI Voice Assistant</h1>
-<p>Study • Careers • Timers • Notes • Aptitude</p>
+ <div class="brand">✦ AI Voice Assistant</div>
+ <small id="clock"></small>
 </header>
-
+<div class="layout">
+<nav id="nav">
+<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+<button onclick="showPage('voice',this)">🎤 Voice Assistant</button>
+<button onclick="showPage('chat',this)">💬 Smart AI Chat</button>
+<button onclick="showPage('study',this)">📚 Study Mode</button>
+<button onclick="showPage('jobs',this)">💼 Jobs & Careers</button>
+<button onclick="showPage('planner',this)">📅 Study Planner</button>
+<button onclick="showPage('pdf',this)">📄 PDF Question Answering</button>
+<button onclick="showPage('resume',this)">📝 Resume Builder</button>
+<button onclick="showPage('coding',this)">💻 Coding Assistant</button>
+<button onclick="showPage('quiz',this)">🧠 Advanced Quiz</button>
+<button onclick="showPage('tools',this)">🛠 Smart Tools</button>
+<button onclick="showPage('email',this)">✉ Email Generator</button>
+<button onclick="showPage('interview',this)">🎯 Mock Interview</button>
+<button onclick="showPage('english',this)">🗣 English Practice</button>
+</nav>
 <main>
 
-<aside class="panel">
-<nav>
-<button class="active" data-panel="home">🎤 Voice Assistant</button>
-<button data-panel="study">📚 Study Mode</button>
-<button data-panel="jobs">💼 Jobs & Careers</button>
-<button data-panel="tools">⏱️ Timer & Notes</button>
-<button data-panel="aptitude">🧠 Aptitude Test</button>
-</nav>
-
-<div style="margin-top:20px" class="muted">Available commands</div>
-<p class="muted">
-“What is the time?”<br>
-“Set timer for 2 minutes”<br>
-“Start study”<br>
-“Jobs”<br>
-“Tell me a joke”<br>
-“Search Python tutorial”
-</p>
-</aside>
-
-<section class="content">
-
-<div id="home" class="panel">
-<div class="hero">
-<h2>Your personal voice assistant</h2>
-
-<button class="mic" id="mic" title="Start listening">🎙️</button>
-
-<div class="status" id="voiceStatus">
-Click the microphone and speak. Browser microphone permission is required.
+<section class="page active" id="dashboard">
+<h1>Welcome to AI Voice Assistant 👋</h1>
+<p class="sub">Your personal assistant for learning, careers and everyday tasks.</p>
+<div class="grid">
+ <div class="card"><div class="metric" id="metricVisits">0</div><div class="metric-label">Pages visited</div></div>
+ <div class="card"><div class="metric" id="metricChats">0</div><div class="metric-label">Chat questions</div></div>
+ <div class="card"><div class="metric" id="metricPlans">0</div><div class="metric-label">Study tasks saved</div></div>
+ <div class="card"><div class="metric" id="metricQuiz">0</div><div class="metric-label">Quiz attempts</div></div>
 </div>
-
-<div class="row">
-<input id="commandInput" placeholder="Or type a command...">
-<button class="btn primary" id="sendCommand">Send</button>
+<div class="card">
+<h2>Project Features</h2>
+<div class="grid">
+<div>📚 Study Mode<br><span class="small">Education subjects and learning support</span></div>
+<div>💼 Career Guidance<br><span class="small">Multiple job categories and role search</span></div>
+<div>📄 PDF Q&A<br><span class="small">Ask questions from uploaded PDFs</span></div>
+<div>📅 Study Planner<br><span class="small">Create a day-wise learning schedule</span></div>
+<div>📝 Resume Builder<br><span class="small">Prepare a professional resume</span></div>
+<div>💻 Coding Assistant<br><span class="small">Basic programming examples</span></div>
+<div>🧠 Advanced Quiz<br><span class="small">Topic-based practice questions</span></div>
+<div>🎤 Voice Commands<br><span class="small">Use your browser microphone</span></div>
 </div>
 </div>
-
-<h3>Conversation</h3>
-<div id="log">
-<div class="bubble">Assistant: Hello! I am ready to help. Click the microphone or type a command.</div>
-</div>
-</div>
-
-<div id="study" class="panel hidden">
-<h2>📚 Study Mode</h2>
-<p class="muted">Select your education level, subject and the material you need.</p>
-
-<label>Education level</label>
-<select id="level"></select>
-
-<label>Subject</label>
-<select id="subject"></select>
-
-<label>What do you need?</label>
-<select id="requirement">
-<option>Notes</option>
-<option>Explanation</option>
-<option>Important questions</option>
-<option>Previous question papers PDF</option>
-<option>Syllabus</option>
-<option>Video tutorials</option>
-<option>Study materials</option>
-</select>
-
-<button class="btn primary" id="studySearch">Find Study Resources</button>
-<div id="studyResult" class="result hidden"></div>
-</div>
-
-<div id="jobs" class="panel hidden">
-<h2>💼 Jobs & Career Guidance</h2>
-
-<label>Job category</label>
-<select id="category"></select>
-
-<label>Or enter a specific job role</label>
-<input id="role" placeholder="e.g. Embedded Systems Engineer">
-
-<button class="btn primary" id="jobSearch">Explore Careers</button>
-<div id="jobResult" class="result hidden"></div>
-
-<h3>Placement preparation</h3>
-<select id="placementTopic">
-<option>Resume preparation</option>
-<option>Technical interview questions</option>
-<option>HR interview questions</option>
-<option>Aptitude preparation</option>
-<option>Communication skills</option>
-<option>Group discussion</option>
-<option>LinkedIn profile</option>
-<option>Internships for freshers</option>
-</select>
-
-<button class="btn" id="placementSearch">Find Preparation Resources</button>
-</div>
-
-<div id="tools" class="panel hidden">
-<h2>⏱️ Timer & Notes</h2>
-
-<div class="feature-grid">
-
-<div>
-<h3>Set a timer</h3>
-<label>Duration in minutes</label>
-<input type="number" min="0.001" step="0.001" id="timerMinutes" value="1">
-<button class="btn primary" id="startTimer">Start Timer</button>
-<p id="timerStatus" class="muted">No active timer.</p>
-</div>
-
-<div>
-<h3>Reminders</h3>
-<input id="reminderText" placeholder="e.g. Revise physics">
-<button class="btn" id="addReminder">Add reminder</button>
-<ul id="reminderList"></ul>
-</div>
-
-<div class="full">
-<h3>Notes</h3>
-<textarea id="noteText" rows="3" placeholder="Write a note..."></textarea>
-
-<div class="row">
-<button class="btn primary" id="saveNote">Save Note</button>
-<button class="btn" id="clearNotes">Clear Notes</button>
-</div>
-
-<div id="notesList"></div>
-</div>
-
-</div>
-</div>
-
-<div id="aptitude" class="panel hidden">
-<h2>🧠 Aptitude Practice</h2>
-<p class="muted">Answer the five questions and check your score.</p>
-<div id="quiz"></div>
-<button class="btn primary" id="checkQuiz">Submit Answers</button>
-<div id="quizScore" class="result hidden"></div>
-</div>
-
+<div class="card"><h2>Recent Activity</h2><div id="activity">No activity yet. Start using your assistant!</div></div>
 </section>
-</main>
 
-<footer>Voice Assistant Project • Developed by Yenikapalli Yemuna</footer>
+<section class="page" id="voice">
+<h1>Voice Assistant</h1><p class="sub">Speak naturally. Allow microphone access when your browser asks.</p>
+<div class="card">
+ <button onclick="startVoice()">🎤 Start Speaking</button>
+ <button class="secondary" onclick="stopVoice()">Stop</button>
+ <div class="output" id="voiceText">Your spoken command will appear here.</div>
+ <div class="output" id="voiceReply">Assistant response will appear here.</div>
+ <p class="small">Try: Hello, what time is it, open study mode, open jobs, set timer for 1 minute.</p>
+</div>
+</section>
+
+<section class="page" id="chat">
+<h1>Smart AI Chat</h1><p class="sub">Ask questions about education, technology, careers and daily life.</p>
+<div class="card">
+ <div class="chatbox" id="chatbox"><div class="msg bot">Hello! I am your AI Voice Assistant. Ask me anything.</div></div>
+ <textarea id="chatInput" placeholder="Type your question..." rows="2"></textarea>
+ <div class="row"><button onclick="sendChat()">Send Message</button><button class="secondary" onclick="speakText(lastReply)">🔊 Listen</button><button class="secondary" onclick="clearChat()">Clear Chat</button></div>
+</div>
+</section>
+
+<section class="page" id="study">
+<h1>Study Mode</h1><p class="sub">Explore subjects from 10th class to postgraduate level.</p>
+<div class="card">
+<label>Education Level</label><select id="eduLevel" onchange="loadSubjects()"><option>10th</option><option>Intermediate</option><option>Diploma</option><option>BTech</option><option>Degree</option><option>PG</option></select>
+<div id="streamWrap" class="hidden"><label>Intermediate Group</label><select id="eduStream" onchange="loadSubjects()"><option>MPC</option><option>BIPC</option><option>CEC</option><option>MEC</option><option>HEC</option></select></div>
+<label>Subjects</label><div class="pills" id="subjectList"></div>
+<label>Ask a study question</label><textarea id="studyQuestion" placeholder="Example: Explain Python in simple words"></textarea>
+<button onclick="askStudy()">Ask Assistant</button><div id="studyAnswer" class="output hidden"></div>
+</div>
+</section>
+
+<section class="page" id="jobs">
+<h1>Jobs & Careers</h1><p class="sub">Explore career options across software, hardware, government and other professional fields.</p>
+<div class="card">
+<label>Search job role</label><input id="jobSearch" placeholder="Example: Python Developer">
+<button onclick="searchJobs()">Search Roles</button>
+<button class="secondary" onclick="loadJobCategories()">Show All Categories</button>
+<div id="jobResults" class="output hidden"></div>
+</div>
+<div class="card"><h2>Job Categories</h2><div id="jobCategories">Loading job categories...</div></div>
+<div class="card"><h2>Find Current Opportunities</h2><p class="small">Search for fresher opportunities on the web.</p><button onclick="jobWebSearch()">Search Jobs Online ↗</button></div>
+</section>
+
+<section class="page" id="planner">
+<h1>AI Study Planner</h1><p class="sub">Create a day-wise study schedule and track your progress.</p>
+<div class="card">
+<label>Subject</label><input id="planSubject" placeholder="Example: Python Programming">
+<label>Number of days</label><input id="planDays" type="number" min="1" max="60" value="7">
+<label>Study hours per day</label><input id="planHours" type="number" min="1" max="12" value="2">
+<label>Topics (comma separated)</label><textarea id="planTopics" placeholder="Basics, Variables, Loops, Functions, Practice"></textarea>
+<button onclick="createPlan()">Generate Study Plan</button>
+<div id="planOutput" class="output hidden"></div>
+</div>
+<div class="card"><h2>My Study Tasks</h2><div id="taskList">No tasks yet.</div><div class="progress"><span id="taskProgress"></span></div><p id="taskProgressText" class="small"></p></div>
+</section>
+
+<section class="page" id="pdf">
+<h1>PDF Question Answering</h1><p class="sub">Upload a text-based PDF and ask a question about its contents.</p>
+<div class="card">
+<label>Select PDF file (maximum 10 MB)</label><input type="file" id="pdfFile" accept=".pdf,application/pdf">
+<label>Your question</label><textarea id="pdfQuestion" placeholder="What is the main topic of this document?"></textarea>
+<button onclick="askPDF()">Upload PDF & Ask</button>
+<div id="pdfAnswer" class="output hidden"></div>
+<p class="small">Note: This feature extracts readable PDF text and finds relevant passages. Scanned image-only PDFs may not work.</p>
+</div>
+</section>
+
+<section class="page" id="resume">
+<h1>Resume Builder</h1><p class="sub">Fill in your details to generate a basic professional resume.</p>
+<div class="card">
+<label>Full Name</label><input id="rName" placeholder="Your name">
+<label>Email</label><input id="rEmail" type="email" placeholder="your@email.com">
+<label>Phone</label><input id="rPhone" placeholder="Phone number">
+<label>Education</label><textarea id="rEducation" placeholder="B.Tech ECE, College name, Year"></textarea>
+<label>Technical Skills</label><textarea id="rSkills" placeholder="Python, HTML, CSS, JavaScript"></textarea>
+<label>Projects</label><textarea id="rProjects" placeholder="Project name and description"></textarea>
+<label>Career Objective</label><textarea id="rObjective" placeholder="Your career objective"></textarea>
+<button onclick="buildResume()">Generate Resume</button>
+<div id="resumeOutput" class="output hidden"></div>
+<button class="secondary" onclick="downloadResume()">Download Resume as TXT</button>
+</div>
+</section>
+
+<section class="page" id="coding">
+<h1>Coding Assistant</h1><p class="sub">Learn basic programming concepts with sample code.</p>
+<div class="card">
+<label>Programming Language</label><select id="codeLanguage"><option>python</option><option>java</option><option>c</option><option>javascript</option><option>html</option></select>
+<label>Your question</label><textarea id="codeQuestion" placeholder="Example: Show me a loop or explain a function"></textarea>
+<button onclick="askCoding()">Get Code Example</button>
+<div id="codeOutput" class="output hidden"></div>
+<p class="small">This is a basic rule-based coding learning helper, not a full AI debugger.</p>
+</div>
+</section>
+
+<section class="page" id="quiz">
+<h1>Advanced Quiz System</h1><p class="sub">Practice questions by topic and check your score.</p>
+<div class="card">
+<label>Select Topic</label><select id="quizTopic"><option value="">All Topics</option><option>Computer</option><option>Programming</option><option>Aptitude</option><option>Web</option><option>Technology</option><option>ECE</option></select>
+<button onclick="startQuiz()">Start Quiz</button>
+<div id="quizArea"></div>
+<div id="quizResult" class="output hidden"></div>
+</div>
+</section>
+
+<section class="page" id="tools">
+<h1>Smart Tools</h1><p class="sub">Useful everyday tools in one place.</p>
+<div class="grid">
+<div class="card"><h2>Calculator</h2><input id="calcInput" placeholder="Example: 25 * 4 + 10"><button onclick="calculate()">Calculate</button><div id="calcOutput" class="output"></div></div>
+<div class="card"><h2>Timer</h2><input id="timerSeconds" type="number" min="1" value="60" placeholder="Seconds"><button onclick="startTimer()">Start Timer</button><button class="secondary" onclick="stopTimer()">Stop</button><div id="timerOutput" class="output">Ready</div></div>
+<div class="card"><h2>Dictionary</h2><input id="dictWord" placeholder="Enter a word"><button onclick="lookupWord()">Find Meaning</button><div id="dictOutput" class="output"></div></div>
+<div class="card"><h2>Notes</h2><textarea id="notesText" placeholder="Write your notes here..."></textarea><button onclick="saveNotes()">Save Notes</button><button class="secondary" onclick="loadNotes()">Load Notes</button><div id="notesOutput" class="small"></div></div>
+</div>
+</section>
+
+<section class="page" id="email">
+<h1>Email Generator</h1><p class="sub">Create a professional email draft.</p>
+<div class="card">
+<label>Email purpose</label><select id="emailType"><option>Leave Request</option><option>Job Application</option><option>Internship Application</option><option>Meeting Request</option><option>Thank You Email</option><option>General Enquiry</option></select>
+<label>Your name</label><input id="emailName" placeholder="Your name">
+<label>Details</label><textarea id="emailDetails" placeholder="Enter important details"></textarea>
+<button onclick="generateEmail()">Generate Email</button><div id="emailOutput" class="output hidden"></div>
+<button class="secondary" onclick="copyText('emailOutput')">Copy Email</button>
+</div>
+</section>
+
+<section class="page" id="interview">
+<h1>Mock Interview</h1><p class="sub">Practice common interview questions.</p>
+<div class="card">
+<label>Choose interview area</label><select id="interviewArea"><option>HR</option><option>Python</option><option>ECE</option><option>Software</option><option>Freshers</option></select>
+<button onclick="newInterview()">Get Question</button>
+<div id="interviewQuestion" class="output">Click the button to begin.</div>
+<label>Your answer</label><textarea id="interviewAnswer" placeholder="Type your answer here"></textarea>
+<button class="secondary" onclick="speakText(document.getElementById('interviewQuestion').textContent)">🔊 Listen to Question</button>
+</div>
+</section>
+
+<section class="page" id="english">
+<h1>English Practice</h1><p class="sub">Practice speaking and improve your communication skills.</p>
+<div class="card">
+<h2>Daily Speaking Topic</h2><div id="englishTopic" class="output">Introduce yourself in English.</div>
+<button onclick="newEnglishTopic()">New Topic</button>
+<h2>Practice Your Answer</h2><textarea id="englishAnswer" placeholder="Write your English answer here"></textarea>
+<button onclick="checkEnglish()">Check Basic Writing</button><div id="englishFeedback" class="output hidden"></div>
+<button class="secondary" onclick="startEnglishVoice()">🎤 Speak Answer</button>
+</div>
+</section>
+
+<footer>AI Voice Assistant | Learning • Careers • Productivity</footer>
+</main>
+</div>
 
 <script>
-
-const $ = id => document.getElementById(id);
-
-let catalog = {education:{},jobs:{}};
-let recognition = null;
-let listening = false;
-let timerInterval = null;
-
-const say = text => {
-    if ('speechSynthesis' in window) {
-        speechSynthesis.cancel();
-        const u = new SpeechSynthesisUtterance(text);
-        u.rate = 1;
-        speechSynthesis.speak(u);
-    }
+const $=id=>document.getElementById(id);
+let lastReply="",recognition=null,timerInterval=null,timerRemaining=0,quizData=null,resumeText="";
+let visits=Number(localStorage.getItem("visits")||0)+1;
+localStorage.setItem("visits",visits);
+let activities=JSON.parse(localStorage.getItem("activities")||"[]");
+function activity(s){activities.unshift(new Date().toLocaleString()+" — "+s);activities=activities.slice(0,8);localStorage.setItem("activities",JSON.stringify(activities));updateDashboard()}
+function showPage(id,btn){
+ document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
+ $(id).classList.add("active");
+ document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+ if(btn)btn.classList.add("active");
+ else [...document.querySelectorAll("nav button")].find(b=>b.getAttribute("onclick")?.includes("'"+id+"'"))?.classList.add("active");
+ localStorage.setItem("lastPage",id);
+ activity("Opened "+id);
+ if(id==="jobs")loadJobCategories();
+ if(id==="study")loadSubjects();
+}
+function updateDashboard(){
+ $("metricVisits").textContent=visits;
+ $("metricChats").textContent=localStorage.getItem("chatCount")||0;
+ $("metricPlans").textContent=JSON.parse(localStorage.getItem("studyTasks")||"[]").length;
+ $("metricQuiz").textContent=localStorage.getItem("quizCount")||0;
+ $("activity").innerHTML=activities.length?activities.map(x=>"<p>"+escapeHTML(x)+"</p>").join(""):"No activity yet.";
+}
+function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+async function api(url,options={}){
+ const r=await fetch(url,options);
+ let data={};try{data=await r.json()}catch(e){}
+ if(!r.ok)throw new Error(data.error||"Request failed");
+ return data;
+}
+function jsonPost(url,data){return api(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
+function showOutput(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
+function addMessage(text,type){
+ const d=document.createElement("div");d.className="msg "+type;d.textContent=text;$("chatbox").appendChild(d);$("chatbox").scrollTop=$("chatbox").scrollHeight;
+}
+async function sendChat(){
+ const input=$("chatInput"),message=input.value.trim();if(!message)return;
+ addMessage(message,"user");input.value="";
+ try{const d=await jsonPost("/api/chat",{message,lang:"en"});lastReply=d.reply||d.response||"No response";addMessage(lastReply,"bot");}
+ catch(e){lastReply="Unable to connect: "+e.message;addMessage(lastReply,"bot")}
+ localStorage.setItem("chatCount",Number(localStorage.getItem("chatCount")||0)+1);activity("Asked Smart AI Chat");updateDashboard();
+}
+$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
+function clearChat(){$("chatbox").innerHTML="";addMessage("Chat cleared. Ask me a question!","bot")}
+function speakText(t){if(!t)return;if(!("speechSynthesis"in window)){alert("Speech is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-IN";speechSynthesis.speak(u)}
+function startVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR){$("voiceReply").textContent="Voice recognition is not supported. Use Chrome browser.";return}
+ recognition=new SR();recognition.lang="en-IN";recognition.continuous=false;recognition.interimResults=false;
+ $("voiceText").textContent="Listening...";
+ recognition.onresult=async e=>{let text=e.results[0][0].transcript;$("voiceText").textContent=text;await processCommand(text)};
+ recognition.onerror=e=>$("voiceReply").textContent="Microphone error: "+e.error;
+ recognition.onend=()=>{};
+ recognition.start();
+}
+function stopVoice(){if(recognition)recognition.stop()}
+async function processCommand(command){
+ try{
+ const d=await jsonPost("/api/command",{command,lang:"en"});
+ $("voiceReply").textContent=d.reply||d.response||"Done.";
+ if(d.panel)showPage(d.panel);
+ if(d.action==="open_url"&&d.url)window.open(d.url,"_blank");
+ if(d.action==="timer"&&d.seconds){$("timerSeconds").value=d.seconds;showPage("tools");startTimer()}
+ speakText(d.reply||d.response||"");
+ }catch(e){$("voiceReply").textContent=e.message}
+}
+async function loadSubjects(){
+ try{
+ const d=await api("/api/catalog");let level=$("eduLevel").value;
+ let data=d.education_levels||d.education||{};let subjects=data[level]||[];
+ $("streamWrap").classList.toggle("hidden",level!=="Intermediate");
+ if(level==="Intermediate")subjects=subjects[$("eduStream").value]||[];
+ $("subjectList").innerHTML="";
+ subjects.forEach(s=>{let b=document.createElement("button");b.className="secondary";b.textContent=s;b.onclick=()=>{$("studyQuestion").value="Explain "+s+" in simple words";};$("subjectList").appendChild(b)});
+ }catch(e){$("subjectList").textContent="Unable to load subjects: "+e.message}
+}
+async function askStudy(){
+ let q=$("studyQuestion").value.trim();if(!q)return alert("Enter a question");
+ try{let d=await jsonPost("/api/chat",{message:q,lang:"en"});showOutput("studyAnswer",d.reply||d.response);activity("Used Study Mode")}
+ catch(e){showOutput("studyAnswer",e.message)}
+}
+async function loadJobCategories(){
+ let box=$("jobCategories");box.textContent="Loading...";
+ try{
+ let d=await api("/api/catalog"),jobs=d.job_categories||d.jobs||{};
+ box.innerHTML="";
+ Object.entries(jobs).forEach(([category,roles])=>{
+  let section=document.createElement("div");section.className="category";
+  let h=document.createElement("h3");h.textContent=category;section.appendChild(h);
+  let pills=document.createElement("div");pills.className="pills";
+  (Array.isArray(roles)?roles:[]).forEach(role=>{
+   let b=document.createElement("button");b.className="secondary";b.textContent=role;
+   b.onclick=()=>{$("jobSearch").value=role;searchJobs()};
+   pills.appendChild(b);
+  });
+  section.appendChild(pills);box.appendChild(section);
+ });
+ if(!box.children.length)box.textContent="No categories received from server.";
+ }catch(e){box.textContent="Could not load categories: "+e.message}
+}
+async function searchJobs(){
+ let q=$("jobSearch").value.trim().toLowerCase();if(!q)return alert("Enter a job role");
+ try{
+ let d=await jsonPost("/api/search",{type:"jobs",category:"",query:q});
+ let results=d.results||[];
+ showOutput("jobResults",results.length?results.join("\n"):"No exact role found. Try a broader keyword or click a category.");
+ }catch(e){showOutput("jobResults",e.message)}
+}
+function jobWebSearch(){let q=$("jobSearch").value.trim()||"fresher jobs in India";window.open("https://www.google.com/search?q="+encodeURIComponent(q+" jobs for freshers"),"_blank")}
+async function createPlan(){
+ let subject=$("planSubject").value.trim();if(!subject)return alert("Enter subject");
+ let topics=$("planTopics").value.split(",").map(x=>x.trim()).filter(Boolean);
+ try{
+ let d=await jsonPost("/api/study-plan",{subject,days:Number($("planDays").value),hours:Number($("planHours").value),topics});
+ let tasks=d.plan||[];let saved=JSON.parse(localStorage.getItem("studyTasks")||"[]");
+ tasks.forEach(x=>saved.push({...x,done:false,id:Date.now()+Math.random()}));
+ localStorage.setItem("studyTasks",JSON.stringify(saved));showOutput("planOutput",tasks.map(x=>"Day "+x.day+": "+x.topic+" — "+x.hours+" hour(s)\n"+x.task).join("\n\n"));
+ renderTasks();activity("Generated study plan");
+ }catch(e){showOutput("planOutput",e.message)}
+}
+function renderTasks(){
+ let tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]"),box=$("taskList");box.innerHTML="";
+ if(!tasks.length)box.textContent="No tasks yet.";
+ tasks.forEach((t,i)=>{
+ let l=document.createElement("label");l.style.display="block";l.style.margin="10px 0";
+ let c=document.createElement("input");c.type="checkbox";c.checked=!!t.done;c.style.width="auto";c.onchange=()=>{tasks[i].done=c.checked;localStorage.setItem("studyTasks",JSON.stringify(tasks));renderTasks();updateDashboard()};
+ l.append(c,document.createTextNode(" Day "+t.day+" — "+t.subject+": "+t.topic));box.appendChild(l);
+ });
+ let done=tasks.filter(t=>t.done).length,pct=tasks.length?done/tasks.length*100:0;
+ $("taskProgress").style.width=pct+"%";$("taskProgressText").textContent=done+" of "+tasks.length+" tasks completed";
+}
+async function askPDF(){
+ let file=$("pdfFile").files[0],question=$("pdfQuestion").value.trim();
+ if(!file)return alert("Choose a PDF file");if(!question)return alert("Enter your question");
+ let form=new FormData();form.append("file",file);form.append("question",question);
+ try{let d=await api("/api/pdf",{method:"POST",body:form});showOutput("pdfAnswer",d.answer+"\n\nCharacters read: "+d.characters_read);activity("Asked a PDF question")}
+ catch(e){showOutput("pdfAnswer",e.message)}
+}
+async function buildResume(){
+ let data={name:$("rName").value,email:$("rEmail").value,phone:$("rPhone").value,education:$("rEducation").value,skills:$("rSkills").value,projects:$("rProjects").value,objective:$("rObjective").value};
+ try{let d=await jsonPost("/api/resume",data);resumeText=d.resume;showOutput("resumeOutput",resumeText);activity("Generated resume")}
+ catch(e){showOutput("resumeOutput",e.message)}
+}
+function downloadResume(){
+ if(!resumeText)return alert("Generate your resume first");
+ let blob=new Blob([resumeText],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="My_Resume.txt";a.click();URL.revokeObjectURL(a.href);
+}
+async function askCoding(){
+ let question=$("codeQuestion").value.trim();if(!question)return alert("Enter a coding question");
+ try{let d=await jsonPost("/api/coding",{language:$("codeLanguage").value,question});showOutput("codeOutput",d.answer+"\n\n"+d.note);activity("Used Coding Assistant")}
+ catch(e){showOutput("codeOutput",e.message)}
+}
+async function startQuiz(){
+ $("quizResult").classList.add("hidden");$("quizArea").innerHTML="Loading...";
+ try{
+ let topic=$("quizTopic").value,d=await api("/api/quiz"+(topic?"?topic="+encodeURIComponent(topic):""));
+ quizData=d;let box=$("quizArea");box.innerHTML="";
+ d.questions.forEach((q,i)=>{
+ let div=document.createElement("div");div.className="question";
+ let h=document.createElement("strong");h.textContent=(i+1)+". "+q.question;div.appendChild(h);
+ q.options.forEach((o,j)=>{
+ let l=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=j;r.style.width="auto";
+ l.append(r,document.createTextNode(" "+o));div.appendChild(l);
+ });box.appendChild(div);
+ });
+ let b=document.createElement("button");b.textContent="Submit Quiz";b.onclick=submitQuiz;box.appendChild(b);activity("Started quiz");
+ }catch(e){$("quizArea").textContent=e.message}
+}
+async function submitQuiz(){
+ if(!quizData)return;
+ let answers=quizData.questions.map((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');return a?Number(a.value):-1});
+ try{
+ let d=await jsonPost("/api/quiz/submit",{answers,answer_key:quizData.answer_key});
+ showOutput("quizResult","Your Score: "+d.score+" / "+d.total+"\nPercentage: "+d.percent+"%");
+ localStorage.setItem("quizCount",Number(localStorage.getItem("quizCount")||0)+1);updateDashboard();activity("Completed quiz");
+ }catch(e){showOutput("quizResult",e.message)}
+}
+async function calculate(){
+ let expression=$("calcInput").value;
+ try{let d=await jsonPost("/api/calculate",{expression});showOutput("calcOutput","Result: "+d.result)}
+ catch(e){showOutput("calcOutput",e.message)}
+}
+function startTimer(){
+ stopTimer();timerRemaining=Math.max(1,Number($("timerSeconds").value)||60);updateTimer();
+ timerInterval=setInterval(()=>{timerRemaining--;updateTimer();if(timerRemaining<=0){stopTimer();$("timerOutput").textContent="⏰ Time is up!";speakText("Your timer is complete.");alert("Timer complete!")}},1000);
+}
+function updateTimer(){$("timerOutput").textContent="Time remaining: "+Math.floor(timerRemaining/60)+"m "+(timerRemaining%60)+"s"}
+function stopTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null}
+async function lookupWord(){
+ let word=$("dictWord").value.trim();if(!word)return;
+ try{let d=await api("/api/dictionary?word="+encodeURIComponent(word));showOutput("dictOutput",d.meaning||d.result)}
+ catch(e){showOutput("dictOutput",e.message)}
+}
+function saveNotes(){localStorage.setItem("assistantNotes",$("notesText").value);$("notesOutput").textContent="Notes saved on this browser."}
+function loadNotes(){$("notesText").value=localStorage.getItem("assistantNotes")||"";$("notesOutput").textContent="Notes loaded."}
+function copyText(id){let t=$(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert("Copied!")).catch(()=>alert("Select and copy the text."))}
+function generateEmail(){
+ let type=$("emailType").value,name=$("emailName").value.trim()||"Your Name",details=$("emailDetails").value.trim()||"I would like to request your consideration.";
+ let subject=type,body="Dear Sir/Madam,\n\nI am "+name+".\n\n"+details+"\n\nThank you for your time and consideration.\n\nRegards,\n"+name;
+ showOutput("emailOutput","Subject: "+subject+"\n\n"+body);
+}
+const interviewQuestions={
+ HR:["Tell me about yourself.","What are your strengths and weaknesses?","Why should we hire you?","Where do you see yourself in five years?","Why do you want to join our company?"],
+ Python:["What is Python?","Explain lists and tuples.","What is a function?","What is object-oriented programming?","What is exception handling?"],
+ ECE:["What is a semiconductor?","Explain a PN junction diode.","What is a microcontroller?","What is modulation?","What is an operational amplifier?"],
+ Software:["What is SDLC?","What is an API?","Explain DBMS.","What is the difference between frontend and backend?","What is software testing?"],
+ Freshers:["Tell me about your final-year project.","What did you learn during your studies?","Are you willing to learn new technologies?","Describe a challenge you solved.","Why are you interested in this role?"]
 };
-
-function log(who,text,isUser=false) {
-    const d = document.createElement('div');
-    d.className = 'bubble' + (isUser ? ' user' : '');
-    d.textContent = who + ': ' + text;
-    $('log').prepend(d);
+function newInterview(){let a=interviewQuestions[$("interviewArea").value],q=a[Math.floor(Math.random()*a.length)];$("interviewQuestion").textContent=q;$("interviewAnswer").value=""}
+const englishTopics=["Introduce yourself in English.","Describe your college and your favourite subject.","Explain your final-year project.","Talk about your career goals.","Describe a memorable day in your life.","What are your hobbies and interests?","Why is communication important?"];
+function newEnglishTopic(){$("englishTopic").textContent=englishTopics[Math.floor(Math.random()*englishTopics.length)];$("englishAnswer").value=""}
+function checkEnglish(){
+ let t=$("englishAnswer").value.trim();if(!t)return alert("Write your answer first");
+ let words=t.split(/\s+/).filter(Boolean).length,feedback="Word count: "+words+". ";
+ feedback+=words<20?"Try to write a longer answer with complete sentences. ":"Good start! ";
+ feedback+="Check spelling, grammar, capital letters and punctuation. Practice speaking your answer aloud.";
+ showOutput("englishFeedback",feedback);
 }
-
-function showPanel(name) {
-    ['home','study','jobs','tools','aptitude'].forEach(id => {
-        $(id).classList.toggle('hidden',id !== name);
-    });
-
-    document.querySelectorAll('nav button').forEach(b => {
-        b.classList.toggle('active',b.dataset.panel === name);
-    });
+function startEnglishVoice(){
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Use Chrome for speech recognition");
+ let r=new SR();r.lang="en-IN";r.onresult=e=>$("englishAnswer").value+=" "+e.results[0][0].transcript;r.start();
 }
-
-document.querySelectorAll('nav button').forEach(b => {
-    b.addEventListener('click',() => showPanel(b.dataset.panel));
-});
-
-async function post(url,data) {
-    const r = await fetch(url,{
-        method:'POST',
-        headers:{'Content-Type':'application/json'},
-        body:JSON.stringify(data)
-    });
-
-    const j = await r.json();
-
-    if (!r.ok) throw new Error(j.error || 'Request failed');
-
-    return j;
-}
-
-function openResult(target,data) {
-    target.classList.remove('hidden');
-    target.replaceChildren();
-
-    const p = document.createElement('p');
-    p.textContent = data.message;
-    target.append(p);
-
-    if (data.roles) {
-        const ul = document.createElement('ul');
-
-        data.roles.forEach(role => {
-            const li = document.createElement('li');
-            li.textContent = role;
-            ul.append(li);
-        });
-
-        target.append(ul);
-    }
-
-    const a = document.createElement('a');
-    a.href = data.url;
-    a.target = '_blank';
-    a.rel = 'noopener';
-    a.textContent = 'Open learning / search results';
-
-    target.append(a);
-}
-
-/* COMMAND HANDLER WITH TIMER INTEGRATION */
-
-async function runCommand(text) {
-
-    if (!text.trim()) return;
-
-    log('You',text,true);
-
-    try {
-
-        const data = await post('/api/command',{text});
-
-        log('Assistant',data.reply);
-        say(data.reply);
-
-        // AUTOMATIC TIMER START
-        if (data.timer_seconds && data.timer_seconds > 0) {
-
-            showPanel('tools');
-
-            // Convert seconds into minutes for timer input.
-            $('timerMinutes').value = data.timer_seconds / 60;
-
-            // Start the existing countdown timer.
-            $('startTimer').click();
-        }
-
-        if (data.url) {
-            window.open(data.url,'_blank','noopener');
-        }
-
-        if (/start study|^study$/i.test(text.trim())) {
-            showPanel('study');
-        }
-
-        if (/jobs|career|placement/i.test(text)) {
-            showPanel('jobs');
-        }
-
-    } catch(e) {
-
-        log('Assistant','Sorry, something went wrong. ' + e.message);
-
-    }
-}
-
-$('sendCommand').onclick = () => {
-    const text = $('commandInput').value;
-    $('commandInput').value = '';
-    runCommand(text);
-};
-
-$('commandInput').addEventListener('keydown',e => {
-    if (e.key === 'Enter') $('sendCommand').click();
-});
-
-/* MICROPHONE */
-
-$('mic').onclick = () => {
-
-    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-
-    if (!SR) {
-        $('voiceStatus').textContent =
-            'Speech recognition is not supported in this browser. Use Chrome or Edge, or type a command.';
-        return;
-    }
-
-    if (listening) {
-        recognition.stop();
-        return;
-    }
-
-    recognition = new SR();
-    recognition.lang = 'en-IN';
-    recognition.interimResults = false;
-    recognition.maxAlternatives = 1;
-
-    recognition.onstart = () => {
-        listening = true;
-        $('voiceStatus').textContent = 'Listening... speak now.';
-        $('mic').textContent = '⏹️';
-    };
-
-    recognition.onresult = e => {
-        const t = e.results[0][0].transcript;
-        $('commandInput').value = t;
-        runCommand(t);
-    };
-
-    recognition.onerror = e => {
-        $('voiceStatus').textContent =
-            'Microphone error: ' + e.error + '. Check browser permission.';
-    };
-
-    recognition.onend = () => {
-        listening = false;
-        $('mic').textContent = '🎙️';
-
-        if ($('voiceStatus').textContent === 'Listening... speak now.') {
-            $('voiceStatus').textContent = 'Click the microphone and speak.';
-        }
-    };
-
-    recognition.start();
-};
-
-/* STUDY AND JOB CATALOG */
-
-async function loadCatalog() {
-
-    const r = await fetch('/api/catalog');
-    catalog = await r.json();
-
-    Object.keys(catalog.education).forEach(x => {
-        $('level').add(new Option(x,x));
-    });
-
-    Object.keys(catalog.jobs).forEach(x => {
-        $('category').add(new Option(
-            x[0].toUpperCase()+x.slice(1),x
-        ));
-    });
-
-    updateSubjects();
-}
-
-function updateSubjects() {
-
-    const level = $('level').value;
-    $('subject').replaceChildren();
-
-    (catalog.education[level] || []).forEach(x => {
-        $('subject').add(new Option(x,x));
-    });
-}
-
-$('level').onchange = updateSubjects;
-
-$('studySearch').onclick = async () => {
-
-    try {
-
-        const d = await post('/api/search',{
-            kind:'study',
-            level:$('level').value,
-            subject:$('subject').value,
-            requirement:$('requirement').value
-        });
-
-        openResult($('studyResult'),d);
-        say(d.message);
-
-    } catch(e) {
-        alert(e.message);
-    }
-};
-
-$('jobSearch').onclick = async () => {
-
-    try {
-
-        const d = await post('/api/search',{
-            kind:'job',
-            category:$('category').value,
-            role:$('role').value
-        });
-
-        openResult($('jobResult'),d);
-        say(d.message);
-
-    } catch(e) {
-        alert(e.message);
-    }
-};
-
-$('placementSearch').onclick = async () => {
-
-    try {
-
-        const d = await post('/api/search',{
-            kind:'placement',
-            topic:$('placementTopic').value
-        });
-
-        openResult($('jobResult'),d);
-
-    } catch(e) {
-        alert(e.message);
-    }
-};
-
-/* TIMER COUNTDOWN */
-
-$('startTimer').onclick = () => {
-
-    const mins = Number($('timerMinutes').value);
-
-    if (!Number.isFinite(mins) || mins <= 0) {
-        alert('Enter a valid duration.');
-        return;
-    }
-
-    if (timerInterval) {
-        clearInterval(timerInterval);
-        timerInterval = null;
-    }
-
-    const end = Date.now() + mins * 60000;
-
-    $('timerStatus').textContent = 'Timer running...';
-
-    const updateTimer = () => {
-
-        const left = Math.max(0,end-Date.now());
-
-        const totalSeconds = Math.ceil(left);
-        const minutes = Math.floor(totalSeconds/60);
-        const seconds = totalSeconds%60;
-
-        $('timerStatus').textContent =
-            'Time remaining: ' + minutes + ' min ' + seconds + ' sec';
-
-        if (left <= 0) {
-
-            clearInterval(timerInterval);
-            timerInterval = null;
-
-            $('timerStatus').textContent = 'Timer completed!';
-
-            say('Your timer is completed!');
-
-            alert('Your timer is completed!');
-        }
-    };
-
-    updateTimer();
-
-    timerInterval = setInterval(updateTimer,250);
-};
-
-/* REMINDERS */
-
-function getStore(k) {
-    try {
-        return JSON.parse(localStorage.getItem(k) || '[]');
-    } catch {
-        return [];
-    }
-}
-
-function setStore(k,v) {
-    localStorage.setItem(k,JSON.stringify(v));
-}
-
-function renderReminders() {
-
-    const ul = $('reminderList');
-    ul.replaceChildren();
-
-    getStore('va_reminders').forEach((x,i) => {
-
-        const li = document.createElement('li');
-        li.textContent = x + ' ';
-
-        const b = document.createElement('button');
-        b.textContent = '×';
-
-        b.onclick = () => {
-            const a = getStore('va_reminders');
-            a.splice(i,1);
-            setStore('va_reminders',a);
-            renderReminders();
-        };
-
-        li.append(b);
-        ul.append(li);
-    });
-}
-
-$('addReminder').onclick = () => {
-
-    const t = $('reminderText').value.trim();
-
-    if (!t) return;
-
-    const a = getStore('va_reminders');
-    a.push(t);
-
-    setStore('va_reminders',a);
-
-    $('reminderText').value = '';
-
-    renderReminders();
-    say('Reminder saved');
-};
-
-/* NOTES */
-
-function renderNotes() {
-
-    const box = $('notesList');
-    box.replaceChildren();
-
-    getStore('va_notes').forEach((x,i) => {
-
-        const p = document.createElement('p');
-        p.textContent = (i+1) + '. ' + x;
-
-        box.append(p);
-    });
-}
-
-$('saveNote').onclick = () => {
-
-    const t = $('noteText').value.trim();
-
-    if (!t) return;
-
-    const a = getStore('va_notes');
-
-    a.push(new Date().toLocaleString() + ' — ' + t);
-
-    setStore('va_notes',a);
-
-    $('noteText').value = '';
-
-    renderNotes();
-    say('Your note has been saved');
-};
-
-$('clearNotes').onclick = () => {
-
-    if (confirm('Delete all saved notes from this browser?')) {
-        setStore('va_notes',[]);
-        renderNotes();
-    }
-};
-
-/* APTITUDE TEST */
-
-const questions = [
-
-    ['What is 20 percent of 200?',['20','40','50','60'],1],
-
-    ['Find the next number: 2, 4, 6, 8, ?',['9','10','12','14'],1],
-
-    ['If 5 pens cost 50 rupees, what is the cost of 1 pen?',['5','10','15','20'],1],
-
-    ['What is the square of 12?',['124','144','132','154'],1],
-
-    ['Which is the odd one: Apple, Mango, Carrot, Banana?',['Apple','Mango','Carrot','Banana'],2]
-
-];
-
-function renderQuiz() {
-
-    questions.forEach((q,i) => {
-
-        const d = document.createElement('div');
-        d.className = 'question';
-
-        const p = document.createElement('b');
-        p.textContent = (i+1) + '. ' + q[0];
-
-        d.append(p);
-
-        q[1].forEach((o,j) => {
-
-            const l = document.createElement('label');
-
-            const inp = document.createElement('input');
-            inp.type = 'radio';
-            inp.name = 'q' + i;
-            inp.value = j;
-            inp.style.width = 'auto';
-
-            l.append(
-                inp,
-                document.createTextNode(' ' + String.fromCharCode(65+j) + '. ' + o)
-            );
-
-            d.append(l);
-        });
-
-        $('quiz').append(d);
-    });
-}
-
-$('checkQuiz').onclick = () => {
-
-    let score = 0;
-
-    questions.forEach((q,i) => {
-
-        const a = document.querySelector(
-            'input[name="q'+i+'"]:checked'
-        );
-
-        if (a && Number(a.value) === q[2]) {
-            score++;
-        }
-    });
-
-    $('quizScore').textContent =
-        'Your score: ' + score + ' / ' + questions.length;
-
-    $('quizScore').classList.remove('hidden');
-
-    say(
-        'Your aptitude test score is ' +
-        score + ' out of ' + questions.length
-    );
-};
-
-/* INITIALIZE */
-
-loadCatalog();
-renderReminders();
-renderNotes();
-renderQuiz();
-
+$("clock").textContent=new Date().toLocaleString();
+setInterval(()=>$("clock").textContent=new Date().toLocaleString(),30000);
+loadSubjects();loadJobCategories();loadNotes();renderTasks();updateDashboard();
 </script>
 </body>
 </html>
