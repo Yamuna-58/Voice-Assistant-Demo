@@ -110,25 +110,25 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 
 <div class="layout">
 <nav id="nav">
-<button class="active" onclick="showPage('dashboard',this)">ðŸ  Dashboard</button>
-<button onclick="showPage('voice',this)">ðŸŽ¤ Voice Assistant</button>
-<button onclick="showPage('chat',this)">ðŸ’¬ Smart AI Chat</button>
-<button onclick="showPage('study',this)">ðŸ“š Study Mode</button>
-<button onclick="showPage('jobs',this)">ðŸ’¼ Jobs & Careers</button>
-<button onclick="showPage('planner',this)">ðŸ“… Study Planner</button>
-<button onclick="showPage('pdf',this)">ðŸ“„ PDF Question Answering</button>
-<button onclick="showPage('resume',this)">ðŸ“ Resume Builder</button>
-<button onclick="showPage('coding',this)">ðŸ’» Coding Assistant</button>
-<button onclick="showPage('quiz',this)">ðŸ§  Advanced Quiz</button>
-<button onclick="showPage('tools',this)">ðŸ›  Smart Tools</button>
-<button onclick="showPage('email',this)">âœ‰ Email Generator</button>
-<button onclick="showPage('interview',this)">ðŸŽ¯ Mock Interview</button>
-<button onclick="showPage('english',this)">ðŸ—£ English Practice</button>
+<button class=active onclick=showPage('dashboard',this)>Dashboard</button>
+<button onclick=showPage('voice',this)>Voice Assistant</button>
+<button onclick=showPage('chat',this)>Smart AI Chat</button>
+<button onclick=showPage('study',this)>Study Mode</button>
+<button onclick=showPage('jobs',this)>Jobs & Careers</button>
+<button onclick=showPage('planner',this)>Study Planner</button>
+<button onclick=showPage('pdf',this)>PDF Question Answering</button>
+<button onclick=showPage('resume',this)>Resume Builder</button>
+<button onclick=showPage('coding',this)>Coding Assistant</button>
+<button onclick=showPage('quiz',this)>Advanced Quiz</button>
+<button onclick=showPage('tools',this)>Smart Tools</button>
+<button onclick=showPage('email',this)>Email Generator</button>
+<button onclick=showPage('interview',this)>Mock Interview</button>
+<button onclick=showPage('english',this)>English Practice</button>
 </nav>
 <main>
 
 <section class="page active" id="dashboard">
-<h1>Welcome to AI Voice Assistant ðŸ‘‹</h1>
+<h1>Welcome to AI Voice Assistant</h1>
 <p class="sub">Your personal assistant for learning, careers and everyday tasks.</p>
 <div class="grid">
  <div class="card"><div class="metric" id="metricVisits">0</div><div class="metric-label">Pages visited</div></div>
@@ -307,7 +307,7 @@ const $=id=>document.getElementById(id);
 let currentLanguage=localStorage.getItem("assistantLanguage")||"en";
 const uiTranslations={
 "Dashboard":"à°¡à°¾à°·à±â€Œà°¬à±‹à°°à±à°¡à±","Voice Assistant":"à°µà°¾à°¯à°¿à°¸à± à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±","Smart AI Chat":"à°¸à±à°®à°¾à°°à±à°Ÿà± AI à°šà°¾à°Ÿà±","Study Mode":"à°¸à±à°Ÿà°¡à±€ à°®à±‹à°¡à±","Jobs & Careers":"à°‰à°¦à±à°¯à±‹à°—à°¾à°²à± & à°•à±†à°°à±€à°°à±","Study Planner":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°²à°¾à°¨à°°à±","PDF Question Answering":"PDF à°ªà±à°°à°¶à±à°¨à°²à± & à°¸à°®à°¾à°§à°¾à°¨à°¾à°²à±","Resume Builder":"à°°à±†à°œà±à°¯à±‚à°®à± à°¬à°¿à°²à±à°¡à°°à±","Coding Assistant":"à°•à±‹à°¡à°¿à°‚à°—à± à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±","Advanced Quiz":"à°…à°¡à±à°µà°¾à°¨à±à°¸à±â€Œà°¡à± à°•à±à°µà°¿à°œà±","Smart Tools":"à°¸à±à°®à°¾à°°à±à°Ÿà± à°Ÿà±‚à°²à±à°¸à±","Email Generator":"à°ˆà°®à±†à°¯à°¿à°²à± à°œà°¨à°°à±‡à°Ÿà°°à±","Mock Interview":"à°®à°¾à°•à± à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚","English Practice":"à°‡à°‚à°—à±à°²à±€à°·à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à±",
-"Welcome to AI Voice Assistant ðŸ‘‹":"AI Voice Assistant à°•à± à°¸à±à°µà°¾à°—à°¤à°‚ ðŸ‘‹","Your personal assistant for learning, careers and everyday tasks.":"à°šà°¦à±à°µà±, à°•à±†à°°à±€à°°à± à°®à°°à°¿à°¯à± à°°à±‹à°œà±à°µà°¾à°°à±€ à°ªà°¨à±à°² à°•à±‹à°¸à°‚ à°®à±€ à°µà±à°¯à°•à±à°¤à°¿à°—à°¤ à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±.",
+<h1>Welcome to AI Voice Assistant</h1>
 "Pages visited":"à°¸à°‚à°¦à°°à±à°¶à°¿à°‚à°šà°¿à°¨ à°ªà±‡à°œà±€à°²à±","Chat questions":"à°šà°¾à°Ÿà± à°ªà±à°°à°¶à±à°¨à°²à±","Study tasks saved":"à°¸à±‡à°µà± à°šà±‡à°¸à°¿à°¨ à°¸à±à°Ÿà°¡à±€ à°Ÿà°¾à°¸à±à°•à±à°²à±","Quiz attempts":"à°•à±à°µà°¿à°œà± à°ªà±à°°à°¯à°¤à±à°¨à°¾à°²à±","Project Features":"à°ªà±à°°à°¾à°œà±†à°•à±à°Ÿà± à°«à±€à°šà°°à±à°²à±","Recent Activity":"à°‡à°Ÿà±€à°µà°²à°¿ à°•à°¾à°°à±à°¯à°•à°²à°¾à°ªà°¾à°²à±","No activity yet. Start using your assistant!":"à°‡à°‚à°•à°¾ à°•à°¾à°°à±à°¯à°•à°²à°¾à°ªà°¾à°²à± à°²à±‡à°µà±. à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±â€Œà°¨à± à°‰à°ªà°¯à±‹à°—à°¿à°‚à°šà°¡à°‚ à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿!",
 "Speak naturally. Allow microphone access when your browser asks.":"à°¸à°¹à°œà°‚à°—à°¾ à°®à°¾à°Ÿà±à°²à°¾à°¡à°‚à°¡à°¿. à°¬à±à°°à±Œà°œà°°à± à°…à°¡à°¿à°—à°¿à°¨à°ªà±à°ªà±à°¡à± à°®à±ˆà°•à±à°°à±‹à°«à±‹à°¨à± à°…à°¨à±à°®à°¤à°¿ à°‡à°µà±à°µà°‚à°¡à°¿.","ðŸŽ¤ Start Speaking":"ðŸŽ¤ à°®à°¾à°Ÿà±à°²à°¾à°¡à°Ÿà°‚ à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿","Stop":"à°†à°ªà°‚à°¡à°¿","Your spoken command will appear here.":"à°®à±€à°°à± à°®à°¾à°Ÿà±à°²à°¾à°¡à°¿à°¨ à°•à°®à°¾à°‚à°¡à± à°‡à°•à±à°•à°¡ à°•à°¨à°¿à°ªà°¿à°¸à±à°¤à±à°‚à°¦à°¿.","Assistant response will appear here.":"à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà± à°¸à°®à°¾à°§à°¾à°¨à°‚ à°‡à°•à±à°•à°¡ à°•à°¨à°¿à°ªà°¿à°¸à±à°¤à±à°‚à°¦à°¿.",
 "Ask questions about education, technology, careers and daily life.":"à°µà°¿à°¦à±à°¯, à°Ÿà±†à°•à±à°¨à°¾à°²à°œà±€, à°•à±†à°°à±€à°°à± à°®à°°à°¿à°¯à± à°°à±‹à°œà±à°µà°¾à°°à±€ à°µà°¿à°·à°¯à°¾à°² à°—à±à°°à°¿à°‚à°šà°¿ à°ªà±à°°à°¶à±à°¨à°²à± à°…à°¡à°—à°‚à°¡à°¿.","Type your question...":"à°®à±€ à°ªà±à°°à°¶à±à°¨ à°Ÿà±ˆà°ªà± à°šà±‡à°¯à°‚à°¡à°¿...","Send Message":"à°¸à°‚à°¦à±‡à°¶à°‚ à°ªà°‚à°ªà°‚à°¡à°¿","ðŸ”Š Listen":"ðŸ”Š à°µà°¿à°¨à°‚à°¡à°¿","Clear Chat":"à°šà°¾à°Ÿà± à°•à±à°²à°¿à°¯à°°à± à°šà±‡à°¯à°‚à°¡à°¿",
