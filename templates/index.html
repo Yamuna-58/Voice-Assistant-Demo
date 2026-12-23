@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -69,13 +69,13 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 </head>
 <body>
 <header>
- <div class="brand">âœ¦ AI Voice Assistant</div>
+ <div class="brand">✦ AI Voice Assistant</div>
  <div class="header-actions">
-  <button class="secondary" onclick="openProfile()" id="profileButton">ðŸ‘¤ Profile</button>
-  <button class="secondary" onclick="openHelp()" id="helpButton">â” Help</button>
-  <button class="secondary" onclick="toggleTheme()" id="themeButton">ðŸŒ™ Dark</button>
+  <button class="secondary" onclick="openProfile()" id="profileButton">👤 Profile</button>
+  <button class="secondary" onclick="openHelp()" id="helpButton">❔ Help</button>
+  <button class="secondary" onclick="toggleTheme()" id="themeButton">🌙 Dark</button>
   <select id="languageSelect" aria-label="Language" onchange="setLanguage(this.value)">
-   <option value="en">English</option><option value="te">à°¤à±†à°²à±à°—à±</option>
+   <option value="en">English</option><option value="te">తెలుగు</option>
   </select>
   <small id="clock"></small>
  </div>
@@ -96,7 +96,7 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
  <div class="modal">
   <h2 id="helpTitle">Help & Instructions</h2>
   <div id="helpContent">
-   <p><b>Voice Assistant:</b> Click Start Speaking, allow microphone access, and say commands such as â€œopen study modeâ€ or â€œwhat time is itâ€.</p>
+   <p><b>Voice Assistant:</b> Click Start Speaking, allow microphone access, and say commands such as “open study mode” or “what time is it”.</p>
    <p><b>Smart AI Chat:</b> Type a question and click Send Message. Choose English or Telugu from the top language selector.</p>
    <p><b>Study Mode:</b> Select your education level and subject, then ask a question.</p>
    <p><b>Jobs & Careers:</b> Browse job categories or search for a role.</p>
@@ -128,7 +128,7 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <main>
 
 <section class="page active" id="dashboard">
-<h1>Welcome to AI Voice Assistant</h1>
+
 <p class="sub">Your personal assistant for learning, careers and everyday tasks.</p>
 <div class="grid">
  <div class="card"><div class="metric" id="metricVisits">0</div><div class="metric-label">Pages visited</div></div>
@@ -139,14 +139,14 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <div class="card">
 <h2>Project Features</h2>
 <div class="grid">
-<div>ðŸ“š Study Mode<br><span class="small">Education subjects and learning support</span></div>
-<div>ðŸ’¼ Career Guidance<br><span class="small">Multiple job categories and role search</span></div>
-<div>ðŸ“„ PDF Q&A<br><span class="small">Ask questions from uploaded PDFs</span></div>
-<div>ðŸ“… Study Planner<br><span class="small">Create a day-wise learning schedule</span></div>
-<div>ðŸ“ Resume Builder<br><span class="small">Prepare a professional resume</span></div>
-<div>ðŸ’» Coding Assistant<br><span class="small">Basic programming examples</span></div>
-<div>ðŸ§  Advanced Quiz<br><span class="small">Topic-based practice questions</span></div>
-<div>ðŸŽ¤ Voice Commands<br><span class="small">Use your browser microphone</span></div>
+<div>📚 Study Mode<br><span class="small">Education subjects and learning support</span></div>
+<div>💼 Career Guidance<br><span class="small">Multiple job categories and role search</span></div>
+<div>📄 PDF Q&A<br><span class="small">Ask questions from uploaded PDFs</span></div>
+<div>📅 Study Planner<br><span class="small">Create a day-wise learning schedule</span></div>
+<div>📝 Resume Builder<br><span class="small">Prepare a professional resume</span></div>
+<div>💻 Coding Assistant<br><span class="small">Basic programming examples</span></div>
+<div>🧠 Advanced Quiz<br><span class="small">Topic-based practice questions</span></div>
+<div>🎤 Voice Commands<br><span class="small">Use your browser microphone</span></div>
 </div>
 </div>
 <div class="card"><h2>Recent Activity</h2><div id="activity">No activity yet. Start using your assistant!</div></div>
@@ -155,7 +155,7 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <section class="page" id="voice">
 <h1>Voice Assistant</h1><p class="sub">Speak naturally. Allow microphone access when your browser asks.</p>
 <div class="card">
- <button onclick="startVoice()">ðŸŽ¤ Start Speaking</button>
+ <button onclick="startVoice()">🎤 Start Speaking</button>
  <button class="secondary" onclick="stopVoice()">Stop</button>
  <div class="output" id="voiceText">Your spoken command will appear here.</div>
  <div class="output" id="voiceReply">Assistant response will appear here.</div>
@@ -168,7 +168,7 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <div class="card">
  <div class="chatbox" id="chatbox"><div class="msg bot">Hello! I am your AI Voice Assistant. Ask me anything.</div></div>
  <textarea id="chatInput" placeholder="Type your question..." rows="2"></textarea>
- <div class="row"><button onclick="sendChat()">Send Message</button><button class="secondary" onclick="speakText(lastReply)">ðŸ”Š Listen</button><button class="secondary" onclick="clearChat()">Clear Chat</button></div>
+ <div class="row"><button onclick="sendChat()">Send Message</button><button class="secondary" onclick="speakText(lastReply)">🔊 Listen</button><button class="secondary" onclick="clearChat()">Clear Chat</button></div>
 </div>
 </section>
 
@@ -192,7 +192,7 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <div id="jobResults" class="output hidden"></div>
 </div>
 <div class="card"><h2>Job Categories</h2><div id="jobCategories">Loading job categories...</div></div>
-<div class="card"><h2>Find Current Opportunities</h2><p class="small">Search for fresher opportunities on the web.</p><button onclick="jobWebSearch()">Search Jobs Online â†—</button></div>
+<div class="card"><h2>Find Current Opportunities</h2><p class="small">Search for fresher opportunities on the web.</p><button onclick="jobWebSearch()">Search Jobs Online ↗</button></div>
 </section>
 
 <section class="page" id="planner">
@@ -283,7 +283,7 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <button onclick="newInterview()">Get Question</button>
 <div id="interviewQuestion" class="output">Click the button to begin.</div>
 <label>Your answer</label><textarea id="interviewAnswer" placeholder="Type your answer here"></textarea>
-<button class="secondary" onclick="speakText(document.getElementById('interviewQuestion').textContent)">ðŸ”Š Listen to Question</button>
+<button class="secondary" onclick="speakText(document.getElementById('interviewQuestion').textContent)">🔊 Listen to Question</button>
 </div>
 </section>
 
@@ -294,11 +294,11 @@ body.dark button.secondary{background:#302d58;color:#d5d1ff}
 <button onclick="newEnglishTopic()">New Topic</button>
 <h2>Practice Your Answer</h2><textarea id="englishAnswer" placeholder="Write your English answer here"></textarea>
 <button onclick="checkEnglish()">Check Basic Writing</button><div id="englishFeedback" class="output hidden"></div>
-<button class="secondary" onclick="startEnglishVoice()">ðŸŽ¤ Speak Answer</button>
+<button class="secondary" onclick="startEnglishVoice()">🎤 Speak Answer</button>
 </div>
 </section>
 
-<footer>AI Voice Assistant | Learning â€¢ Careers â€¢ Productivity</footer>
+<footer>AI Voice Assistant | Learning • Careers • Productivity</footer>
 </main>
 </div>
 <script>
@@ -306,23 +306,23 @@ const $=id=>document.getElementById(id);
 
 let currentLanguage=localStorage.getItem("assistantLanguage")||"en";
 const uiTranslations={
-"Dashboard":"à°¡à°¾à°·à±â€Œà°¬à±‹à°°à±à°¡à±","Voice Assistant":"à°µà°¾à°¯à°¿à°¸à± à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±","Smart AI Chat":"à°¸à±à°®à°¾à°°à±à°Ÿà± AI à°šà°¾à°Ÿà±","Study Mode":"à°¸à±à°Ÿà°¡à±€ à°®à±‹à°¡à±","Jobs & Careers":"à°‰à°¦à±à°¯à±‹à°—à°¾à°²à± & à°•à±†à°°à±€à°°à±","Study Planner":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°²à°¾à°¨à°°à±","PDF Question Answering":"PDF à°ªà±à°°à°¶à±à°¨à°²à± & à°¸à°®à°¾à°§à°¾à°¨à°¾à°²à±","Resume Builder":"à°°à±†à°œà±à°¯à±‚à°®à± à°¬à°¿à°²à±à°¡à°°à±","Coding Assistant":"à°•à±‹à°¡à°¿à°‚à°—à± à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±","Advanced Quiz":"à°…à°¡à±à°µà°¾à°¨à±à°¸à±â€Œà°¡à± à°•à±à°µà°¿à°œà±","Smart Tools":"à°¸à±à°®à°¾à°°à±à°Ÿà± à°Ÿà±‚à°²à±à°¸à±","Email Generator":"à°ˆà°®à±†à°¯à°¿à°²à± à°œà°¨à°°à±‡à°Ÿà°°à±","Mock Interview":"à°®à°¾à°•à± à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚","English Practice":"à°‡à°‚à°—à±à°²à±€à°·à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à±",
-<h1>Welcome to AI Voice Assistant</h1>
-"Pages visited":"à°¸à°‚à°¦à°°à±à°¶à°¿à°‚à°šà°¿à°¨ à°ªà±‡à°œà±€à°²à±","Chat questions":"à°šà°¾à°Ÿà± à°ªà±à°°à°¶à±à°¨à°²à±","Study tasks saved":"à°¸à±‡à°µà± à°šà±‡à°¸à°¿à°¨ à°¸à±à°Ÿà°¡à±€ à°Ÿà°¾à°¸à±à°•à±à°²à±","Quiz attempts":"à°•à±à°µà°¿à°œà± à°ªà±à°°à°¯à°¤à±à°¨à°¾à°²à±","Project Features":"à°ªà±à°°à°¾à°œà±†à°•à±à°Ÿà± à°«à±€à°šà°°à±à°²à±","Recent Activity":"à°‡à°Ÿà±€à°µà°²à°¿ à°•à°¾à°°à±à°¯à°•à°²à°¾à°ªà°¾à°²à±","No activity yet. Start using your assistant!":"à°‡à°‚à°•à°¾ à°•à°¾à°°à±à°¯à°•à°²à°¾à°ªà°¾à°²à± à°²à±‡à°µà±. à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±â€Œà°¨à± à°‰à°ªà°¯à±‹à°—à°¿à°‚à°šà°¡à°‚ à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿!",
-"Speak naturally. Allow microphone access when your browser asks.":"à°¸à°¹à°œà°‚à°—à°¾ à°®à°¾à°Ÿà±à°²à°¾à°¡à°‚à°¡à°¿. à°¬à±à°°à±Œà°œà°°à± à°…à°¡à°¿à°—à°¿à°¨à°ªà±à°ªà±à°¡à± à°®à±ˆà°•à±à°°à±‹à°«à±‹à°¨à± à°…à°¨à±à°®à°¤à°¿ à°‡à°µà±à°µà°‚à°¡à°¿.","ðŸŽ¤ Start Speaking":"ðŸŽ¤ à°®à°¾à°Ÿà±à°²à°¾à°¡à°Ÿà°‚ à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿","Stop":"à°†à°ªà°‚à°¡à°¿","Your spoken command will appear here.":"à°®à±€à°°à± à°®à°¾à°Ÿà±à°²à°¾à°¡à°¿à°¨ à°•à°®à°¾à°‚à°¡à± à°‡à°•à±à°•à°¡ à°•à°¨à°¿à°ªà°¿à°¸à±à°¤à±à°‚à°¦à°¿.","Assistant response will appear here.":"à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà± à°¸à°®à°¾à°§à°¾à°¨à°‚ à°‡à°•à±à°•à°¡ à°•à°¨à°¿à°ªà°¿à°¸à±à°¤à±à°‚à°¦à°¿.",
-"Ask questions about education, technology, careers and daily life.":"à°µà°¿à°¦à±à°¯, à°Ÿà±†à°•à±à°¨à°¾à°²à°œà±€, à°•à±†à°°à±€à°°à± à°®à°°à°¿à°¯à± à°°à±‹à°œà±à°µà°¾à°°à±€ à°µà°¿à°·à°¯à°¾à°² à°—à±à°°à°¿à°‚à°šà°¿ à°ªà±à°°à°¶à±à°¨à°²à± à°…à°¡à°—à°‚à°¡à°¿.","Type your question...":"à°®à±€ à°ªà±à°°à°¶à±à°¨ à°Ÿà±ˆà°ªà± à°šà±‡à°¯à°‚à°¡à°¿...","Send Message":"à°¸à°‚à°¦à±‡à°¶à°‚ à°ªà°‚à°ªà°‚à°¡à°¿","ðŸ”Š Listen":"ðŸ”Š à°µà°¿à°¨à°‚à°¡à°¿","Clear Chat":"à°šà°¾à°Ÿà± à°•à±à°²à°¿à°¯à°°à± à°šà±‡à°¯à°‚à°¡à°¿",
-"Explore subjects from 10th class to postgraduate level.":"10à°µ à°¤à°°à°—à°¤à°¿ à°¨à±à°‚à°šà°¿ à°ªà±€à°œà±€ à°µà°°à°•à± à°¸à°¬à±à°œà±†à°•à±à°Ÿà±à°²à°¨à± à°¤à±†à°²à±à°¸à±à°•à±‹à°‚à°¡à°¿.","Education Level":"à°µà°¿à°¦à±à°¯à°¾ à°¸à±à°¥à°¾à°¯à°¿","Intermediate Group":"à°‡à°‚à°Ÿà°°à±à°®à±€à°¡à°¿à°¯à°Ÿà± à°—à±à°°à±‚à°ªà±","Subjects":"à°¸à°¬à±à°œà±†à°•à±à°Ÿà±à°²à±","Ask a study question":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°°à°¶à±à°¨ à°…à°¡à°—à°‚à°¡à°¿","Example: Explain Python in simple words":"à°‰à°¦à°¾à°¹à°°à°£: Python à°¨à± à°¸à±à°²à°­à°‚à°—à°¾ à°µà°¿à°µà°°à°¿à°‚à°šà°‚à°¡à°¿","Ask Assistant":"à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±â€Œà°¨à± à°…à°¡à°—à°‚à°¡à°¿",
-"Explore career options across software, hardware, government and other professional fields.":"à°¸à°¾à°«à±à°Ÿà±â€Œà°µà±‡à°°à±, à°¹à°¾à°°à±à°¡à±â€Œà°µà±‡à°°à±, à°ªà±à°°à°­à±à°¤à±à°µ à°®à°°à°¿à°¯à± à°‡à°¤à°° à°°à°‚à°—à°¾à°²à±à°²à±‹ à°•à±†à°°à±€à°°à± à°…à°µà°•à°¾à°¶à°¾à°²à°¨à± à°šà±‚à°¡à°‚à°¡à°¿.","Search job role":"à°‰à°¦à±à°¯à±‹à°—à°‚ à°•à±‹à°¸à°‚ à°µà±†à°¤à°•à°‚à°¡à°¿","Example: Python Developer":"à°‰à°¦à°¾à°¹à°°à°£: Python Developer","Search Roles":"à°‰à°¦à±à°¯à±‹à°—à°¾à°²à± à°µà±†à°¤à°•à°‚à°¡à°¿","Show All Categories":"à°…à°¨à±à°¨à°¿ à°µà°¿à°­à°¾à°—à°¾à°²à± à°šà±‚à°ªà°¿à°‚à°šà±","Job Categories":"à°‰à°¦à±à°¯à±‹à°— à°µà°¿à°­à°¾à°—à°¾à°²à±","Loading job categories...":"à°‰à°¦à±à°¯à±‹à°— à°µà°¿à°­à°¾à°—à°¾à°²à± à°²à±‹à°¡à± à°…à°µà±à°¤à±à°¨à±à°¨à°¾à°¯à°¿...",
-"Create a day-wise study schedule and track your progress.":"à°°à±‹à°œà±à°µà°¾à°°à±€ à°šà°¦à±à°µà± à°·à±†à°¡à±à°¯à±‚à°²à± à°¤à°¯à°¾à°°à± à°šà±‡à°¸à°¿ à°ªà±à°°à°—à°¤à°¿à°¨à°¿ à°Ÿà±à°°à°¾à°•à± à°šà±‡à°¯à°‚à°¡à°¿.","Subject":"à°¸à°¬à±à°œà±†à°•à±à°Ÿà±","Number of days":"à°°à±‹à°œà±à°² à°¸à°‚à°–à±à°¯","Study hours per day":"à°°à±‹à°œà±à°•à± à°šà°¦à°¿à°µà±‡ à°—à°‚à°Ÿà°²à±","Topics (comma separated)":"à°Ÿà°¾à°ªà°¿à°•à±à°¸à± (à°•à°¾à°®à°¾à°²à°¤à±‹ à°µà±‡à°°à± à°šà±‡à°¯à°‚à°¡à°¿)","Generate Study Plan":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°²à°¾à°¨à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿","My Study Tasks":"à°¨à°¾ à°¸à±à°Ÿà°¡à±€ à°Ÿà°¾à°¸à±à°•à±à°²à±","No tasks yet.":"à°‡à°‚à°•à°¾ à°Ÿà°¾à°¸à±à°•à±à°²à± à°²à±‡à°µà±.",
-"Upload a text-based PDF and ask a question about its contents.":"à°Ÿà±†à°•à±à°¸à±à°Ÿà± à°‰à°¨à±à°¨ PDF à°…à°ªà±â€Œà°²à±‹à°¡à± à°šà±‡à°¸à°¿ à°¦à°¾à°¨à°¿ à°—à±à°°à°¿à°‚à°šà°¿ à°ªà±à°°à°¶à±à°¨ à°…à°¡à°—à°‚à°¡à°¿.","Select PDF file (maximum 10 MB)":"PDF à°«à±ˆà°²à± à°Žà°‚à°šà±à°•à±‹à°‚à°¡à°¿ (à°—à°°à°¿à°·à±à° à°‚ 10 MB)","Your question":"à°®à±€ à°ªà±à°°à°¶à±à°¨","What is the main topic of this document?":"à°ˆ à°¡à°¾à°•à±à°¯à±à°®à±†à°‚à°Ÿà±â€Œà°²à±‹ à°ªà±à°°à°§à°¾à°¨ à°µà°¿à°·à°¯à°‚ à°à°®à°¿à°Ÿà°¿?","Upload PDF & Ask":"PDF à°…à°ªà±â€Œà°²à±‹à°¡à± à°šà±‡à°¸à°¿ à°…à°¡à°—à°‚à°¡à°¿",
-"Fill in your details to generate a basic professional resume.":"à°ªà±à°°à±Šà°«à±†à°·à°¨à°²à± à°°à±†à°œà±à°¯à±‚à°®à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°¡à°¾à°¨à°¿à°•à°¿ à°®à±€ à°µà°¿à°µà°°à°¾à°²à± à°‡à°µà±à°µà°‚à°¡à°¿.","Full Name":"à°ªà±‚à°°à±à°¤à°¿ à°ªà±‡à°°à±","Phone":"à°«à±‹à°¨à±","Education":"à°µà°¿à°¦à±à°¯","Technical Skills":"à°Ÿà±†à°•à±à°¨à°¿à°•à°²à± à°¸à±à°•à°¿à°²à±à°¸à±","Projects":"à°ªà±à°°à°¾à°œà±†à°•à±à°Ÿà±à°²à±","Career Objective":"à°•à±†à°°à±€à°°à± à°²à°•à±à°·à±à°¯à°‚","Generate Resume":"à°°à±†à°œà±à°¯à±‚à°®à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿","Download Resume as TXT":"TXT à°—à°¾ à°¡à±Œà°¨à±â€Œà°²à±‹à°¡à± à°šà±‡à°¯à°‚à°¡à°¿",
-"Learn basic programming concepts with sample code.":"à°‰à°¦à°¾à°¹à°°à°£ à°•à±‹à°¡à±â€Œà°¤à±‹ à°ªà±à°°à°¾à°¥à°®à°¿à°• à°ªà±à°°à±‹à°—à±à°°à°¾à°®à°¿à°‚à°—à± à°¨à±‡à°°à±à°šà±à°•à±‹à°‚à°¡à°¿.","Programming Language":"à°ªà±à°°à±‹à°—à±à°°à°¾à°®à°¿à°‚à°—à± à°­à°¾à°·","Get Code Example":"à°•à±‹à°¡à± à°‰à°¦à°¾à°¹à°°à°£ à°ªà±Šà°‚à°¦à°‚à°¡à°¿",
-"Practice questions by topic and check your score.":"à°Ÿà°¾à°ªà°¿à°•à± à°ªà±à°°à°•à°¾à°°à°‚ à°ªà±à°°à°¶à±à°¨à°²à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¸à°¿ à°¸à±à°•à±‹à°°à± à°šà±‚à°¡à°‚à°¡à°¿.","Select Topic":"à°Ÿà°¾à°ªà°¿à°•à± à°Žà°‚à°šà±à°•à±‹à°‚à°¡à°¿","Start Quiz":"à°•à±à°µà°¿à°œà± à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿",
-"Useful everyday tools in one place.":"à°°à±‹à°œà±à°µà°¾à°°à±€ à°‰à°ªà°¯à±‹à°—à°•à°°à°®à±ˆà°¨ à°Ÿà±‚à°²à±à°¸à± à°’à°•à±‡à°šà±‹à°Ÿ.","Calculator":"à°•à°¾à°²à°¿à°•à±à°¯à±à°²à±‡à°Ÿà°°à±","Timer":"à°Ÿà±ˆà°®à°°à±","Dictionary":"à°¡à°¿à°•à±à°·à°¨à°°à±€","Notes":"à°¨à±‹à°Ÿà±à°¸à±","Calculate":"à°²à±†à°•à±à°•à°¿à°‚à°šà°‚à°¡à°¿","Start Timer":"à°Ÿà±ˆà°®à°°à± à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿","Find Meaning":"à°…à°°à±à°¥à°‚ à°¤à±†à°²à±à°¸à±à°•à±‹à°‚à°¡à°¿","Save Notes":"à°¨à±‹à°Ÿà±à°¸à± à°¸à±‡à°µà± à°šà±‡à°¯à°‚à°¡à°¿","Load Notes":"à°¨à±‹à°Ÿà±à°¸à± à°²à±‹à°¡à± à°šà±‡à°¯à°‚à°¡à°¿",
-"Create a professional email draft.":"à°ªà±à°°à±Šà°«à±†à°·à°¨à°²à± à°ˆà°®à±†à°¯à°¿à°²à± à°¡à±à°°à°¾à°«à±à°Ÿà± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿.","Email purpose":"à°ˆà°®à±†à°¯à°¿à°²à± à°‰à°¦à±à°¦à±‡à°¶à±à°¯à°‚","Your name":"à°®à±€ à°ªà±‡à°°à±","Details":"à°µà°¿à°µà°°à°¾à°²à±","Generate Email":"à°ˆà°®à±†à°¯à°¿à°²à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿","Copy Email":"à°ˆà°®à±†à°¯à°¿à°²à± à°•à°¾à°ªà±€ à°šà±‡à°¯à°‚à°¡à°¿",
-"Practice common interview questions.":"à°¸à°¾à°§à°¾à°°à°£ à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚ à°ªà±à°°à°¶à±à°¨à°²à°¨à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¯à°‚à°¡à°¿.","Choose interview area":"à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚ à°µà°¿à°­à°¾à°—à°‚ à°Žà°‚à°šà±à°•à±‹à°‚à°¡à°¿","Get Question":"à°ªà±à°°à°¶à±à°¨ à°ªà±Šà°‚à°¦à°‚à°¡à°¿","Your answer":"à°®à±€ à°¸à°®à°¾à°§à°¾à°¨à°‚","ðŸ”Š Listen to Question":"ðŸ”Š à°ªà±à°°à°¶à±à°¨ à°µà°¿à°¨à°‚à°¡à°¿",
-"Practice speaking and improve your communication skills.":"à°®à°¾à°Ÿà±à°²à°¾à°¡à°Ÿà°‚ à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¸à°¿ à°•à°®à±à°¯à±‚à°¨à°¿à°•à±‡à°·à°¨à± à°®à±†à°°à±à°—à±à°ªà°°à°šà±à°•à±‹à°‚à°¡à°¿.","Daily Speaking Topic":"à°°à±‹à°œà±à°µà°¾à°°à±€ à°¸à±à°ªà±€à°•à°¿à°‚à°—à± à°Ÿà°¾à°ªà°¿à°•à±","New Topic":"à°•à±Šà°¤à±à°¤ à°Ÿà°¾à°ªà°¿à°•à±","Practice Your Answer":"à°®à±€ à°¸à°®à°¾à°§à°¾à°¨à°¾à°¨à±à°¨à°¿ à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¯à°‚à°¡à°¿","Write your English answer here":"à°®à±€ à°‡à°‚à°—à±à°²à±€à°·à± à°¸à°®à°¾à°§à°¾à°¨à°‚ à°‡à°•à±à°•à°¡ à°°à°¾à°¯à°‚à°¡à°¿","Check Basic Writing":"à°°à±ˆà°Ÿà°¿à°‚à°—à± à°šà±†à°•à± à°šà±‡à°¯à°‚à°¡à°¿","ðŸŽ¤ Speak Answer":"ðŸŽ¤ à°¸à°®à°¾à°§à°¾à°¨à°‚ à°®à°¾à°Ÿà±à°²à°¾à°¡à°‚à°¡à°¿",
-"Profile":"à°ªà±à°°à±Šà°«à±ˆà°²à±","Help":"à°¸à°¹à°¾à°¯à°‚","ðŸŒ™ Dark":"ðŸŒ™ à°¡à°¾à°°à±à°•à±","â˜€ï¸ Light":"â˜€ï¸ à°²à±ˆà°Ÿà±","My Profile":"à°¨à°¾ à°ªà±à°°à±Šà°«à±ˆà°²à±","Enter your name":"à°®à±€ à°ªà±‡à°°à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿","Enter your email":"à°®à±€ à°ˆà°®à±†à°¯à°¿à°²à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿","Example: B.Tech ECE / Student":"à°‰à°¦à°¾à°¹à°°à°£: B.Tech ECE / à°µà°¿à°¦à±à°¯à°¾à°°à±à°¥à°¿","Cancel":"à°°à°¦à±à°¦à±","Save Profile":"à°ªà±à°°à±Šà°«à±ˆà°²à± à°¸à±‡à°µà± à°šà±‡à°¯à°‚à°¡à°¿","Help & Instructions":"à°¸à°¹à°¾à°¯à°‚ & à°¸à±‚à°šà°¨à°²à±","Close":"à°®à±‚à°¸à°¿à°µà±‡à°¯à°‚à°¡à°¿"
+"Dashboard":"డాష్‌బోర్డ్","Voice Assistant":"వాయిస్ అసిస్టెంట్","Smart AI Chat":"స్మార్ట్ AI చాట్","Study Mode":"స్టడీ మోడ్","Jobs & Careers":"ఉద్యోగాలు & కెరీర్","Study Planner":"స్టడీ ప్లానర్","PDF Question Answering":"PDF ప్రశ్నలు & సమాధానాలు","Resume Builder":"రెజ్యూమ్ బిల్డర్","Coding Assistant":"కోడింగ్ అసిస్టెంట్","Advanced Quiz":"అడ్వాన్స్‌డ్ క్విజ్","Smart Tools":"స్మార్ట్ టూల్స్","Email Generator":"ఈమెయిల్ జనరేటర్","Mock Interview":"మాక్ ఇంటర్వ్యూ","English Practice":"ఇంగ్లీష్ ప్రాక్టీస్",
+
+"Pages visited":"సందర్శించిన పేజీలు","Chat questions":"చాట్ ప్రశ్నలు","Study tasks saved":"సేవ్ చేసిన స్టడీ టాస్కులు","Quiz attempts":"క్విజ్ ప్రయత్నాలు","Project Features":"ప్రాజెక్ట్ ఫీచర్లు","Recent Activity":"ఇటీవలి కార్యకలాపాలు","No activity yet. Start using your assistant!":"ఇంకా కార్యకలాపాలు లేవు. అసిస్టెంట్‌ను ఉపయోగించడం ప్రారంభించండి!",
+"Speak naturally. Allow microphone access when your browser asks.":"సహజంగా మాట్లాడండి. బ్రౌజర్ అడిగినప్పుడు మైక్రోఫోన్ అనుమతి ఇవ్వండి.","🎤 Start Speaking":"🎤 మాట్లాడటం ప్రారంభించండి","Stop":"ఆపండి","Your spoken command will appear here.":"మీరు మాట్లాడిన కమాండ్ ఇక్కడ కనిపిస్తుంది.","Assistant response will appear here.":"అసిస్టెంట్ సమాధానం ఇక్కడ కనిపిస్తుంది.",
+"Ask questions about education, technology, careers and daily life.":"విద్య, టెక్నాలజీ, కెరీర్ మరియు రోజువారీ విషయాల గురించి ప్రశ్నలు అడగండి.","Type your question...":"మీ ప్రశ్న టైప్ చేయండి...","Send Message":"సందేశం పంపండి","🔊 Listen":"🔊 వినండి","Clear Chat":"చాట్ క్లియర్ చేయండి",
+"Explore subjects from 10th class to postgraduate level.":"10వ తరగతి నుంచి పీజీ వరకు సబ్జెక్టులను తెలుసుకోండి.","Education Level":"విద్యా స్థాయి","Intermediate Group":"ఇంటర్మీడియట్ గ్రూప్","Subjects":"సబ్జెక్టులు","Ask a study question":"స్టడీ ప్రశ్న అడగండి","Example: Explain Python in simple words":"ఉదాహరణ: Python ను సులభంగా వివరించండి","Ask Assistant":"అసిస్టెంట్‌ను అడగండి",
+"Explore career options across software, hardware, government and other professional fields.":"సాఫ్ట్‌వేర్, హార్డ్‌వేర్, ప్రభుత్వ మరియు ఇతర రంగాల్లో కెరీర్ అవకాశాలను చూడండి.","Search job role":"ఉద్యోగం కోసం వెతకండి","Example: Python Developer":"ఉదాహరణ: Python Developer","Search Roles":"ఉద్యోగాలు వెతకండి","Show All Categories":"అన్ని విభాగాలు చూపించు","Job Categories":"ఉద్యోగ విభాగాలు","Loading job categories...":"ఉద్యోగ విభాగాలు లోడ్ అవుతున్నాయి...",
+"Create a day-wise study schedule and track your progress.":"రోజువారీ చదువు షెడ్యూల్ తయారు చేసి ప్రగతిని ట్రాక్ చేయండి.","Subject":"సబ్జెక్ట్","Number of days":"రోజుల సంఖ్య","Study hours per day":"రోజుకు చదివే గంటలు","Topics (comma separated)":"టాపిక్స్ (కామాలతో వేరు చేయండి)","Generate Study Plan":"స్టడీ ప్లాన్ తయారు చేయండి","My Study Tasks":"నా స్టడీ టాస్కులు","No tasks yet.":"ఇంకా టాస్కులు లేవు.",
+"Upload a text-based PDF and ask a question about its contents.":"టెక్స్ట్ ఉన్న PDF అప్‌లోడ్ చేసి దాని గురించి ప్రశ్న అడగండి.","Select PDF file (maximum 10 MB)":"PDF ఫైల్ ఎంచుకోండి (గరిష్ఠం 10 MB)","Your question":"మీ ప్రశ్న","What is the main topic of this document?":"ఈ డాక్యుమెంట్‌లో ప్రధాన విషయం ఏమిటి?","Upload PDF & Ask":"PDF అప్‌లోడ్ చేసి అడగండి",
+"Fill in your details to generate a basic professional resume.":"ప్రొఫెషనల్ రెజ్యూమ్ తయారు చేయడానికి మీ వివరాలు ఇవ్వండి.","Full Name":"పూర్తి పేరు","Phone":"ఫోన్","Education":"విద్య","Technical Skills":"టెక్నికల్ స్కిల్స్","Projects":"ప్రాజెక్టులు","Career Objective":"కెరీర్ లక్ష్యం","Generate Resume":"రెజ్యూమ్ తయారు చేయండి","Download Resume as TXT":"TXT గా డౌన్‌లోడ్ చేయండి",
+"Learn basic programming concepts with sample code.":"ఉదాహరణ కోడ్‌తో ప్రాథమిక ప్రోగ్రామింగ్ నేర్చుకోండి.","Programming Language":"ప్రోగ్రామింగ్ భాష","Get Code Example":"కోడ్ ఉదాహరణ పొందండి",
+"Practice questions by topic and check your score.":"టాపిక్ ప్రకారం ప్రశ్నలు ప్రాక్టీస్ చేసి స్కోర్ చూడండి.","Select Topic":"టాపిక్ ఎంచుకోండి","Start Quiz":"క్విజ్ ప్రారంభించండి",
+"Useful everyday tools in one place.":"రోజువారీ ఉపయోగకరమైన టూల్స్ ఒకేచోట.","Calculator":"కాలిక్యులేటర్","Timer":"టైమర్","Dictionary":"డిక్షనరీ","Notes":"నోట్స్","Calculate":"లెక్కించండి","Start Timer":"టైమర్ ప్రారంభించండి","Find Meaning":"అర్థం తెలుసుకోండి","Save Notes":"నోట్స్ సేవ్ చేయండి","Load Notes":"నోట్స్ లోడ్ చేయండి",
+"Create a professional email draft.":"ప్రొఫెషనల్ ఈమెయిల్ డ్రాఫ్ట్ తయారు చేయండి.","Email purpose":"ఈమెయిల్ ఉద్దేశ్యం","Your name":"మీ పేరు","Details":"వివరాలు","Generate Email":"ఈమెయిల్ తయారు చేయండి","Copy Email":"ఈమెయిల్ కాపీ చేయండి",
+"Practice common interview questions.":"సాధారణ ఇంటర్వ్యూ ప్రశ్నలను ప్రాక్టీస్ చేయండి.","Choose interview area":"ఇంటర్వ్యూ విభాగం ఎంచుకోండి","Get Question":"ప్రశ్న పొందండి","Your answer":"మీ సమాధానం","🔊 Listen to Question":"🔊 ప్రశ్న వినండి",
+"Practice speaking and improve your communication skills.":"మాట్లాడటం ప్రాక్టీస్ చేసి కమ్యూనికేషన్ మెరుగుపరచుకోండి.","Daily Speaking Topic":"రోజువారీ స్పీకింగ్ టాపిక్","New Topic":"కొత్త టాపిక్","Practice Your Answer":"మీ సమాధానాన్ని ప్రాక్టీస్ చేయండి","Write your English answer here":"మీ ఇంగ్లీష్ సమాధానం ఇక్కడ రాయండి","Check Basic Writing":"రైటింగ్ చెక్ చేయండి","🎤 Speak Answer":"🎤 సమాధానం మాట్లాడండి",
+"Profile":"ప్రొఫైల్","Help":"సహాయం","🌙 Dark":"🌙 డార్క్","☀️ Light":"☀️ లైట్","My Profile":"నా ప్రొఫైల్","Enter your name":"మీ పేరు నమోదు చేయండి","Enter your email":"మీ ఈమెయిల్ నమోదు చేయండి","Example: B.Tech ECE / Student":"ఉదాహరణ: B.Tech ECE / విద్యార్థి","Cancel":"రద్దు","Save Profile":"ప్రొఫైల్ సేవ్ చేయండి","Help & Instructions":"సహాయం & సూచనలు","Close":"మూసివేయండి"
 };
 
 function translatePage(){
@@ -341,9 +341,9 @@ function translatePage(){
   }
  });
  $("languageSelect").value=currentLanguage;
- $("profileButton").textContent=currentLanguage==="te"?"ðŸ‘¤ à°ªà±à°°à±Šà°«à±ˆà°²à±":"ðŸ‘¤ Profile";
- $("helpButton").textContent=currentLanguage==="te"?"â” à°¸à°¹à°¾à°¯à°‚":"â” Help";
- $("themeButton").textContent=document.body.classList.contains("dark")?(currentLanguage==="te"?"â˜€ï¸ à°²à±ˆà°Ÿà±":"â˜€ï¸ Light"):(currentLanguage==="te"?"ðŸŒ™ à°¡à°¾à°°à±à°•à±":"ðŸŒ™ Dark");
+ $("profileButton").textContent=currentLanguage==="te"?"👤 ప్రొఫైల్":"👤 Profile";
+ $("helpButton").textContent=currentLanguage==="te"?"❔ సహాయం":"❔ Help";
+ $("themeButton").textContent=document.body.classList.contains("dark")?(currentLanguage==="te"?"☀️ లైట్":"☀️ Light"):(currentLanguage==="te"?"🌙 డార్క్":"🌙 Dark");
 }
 
 function setLanguage(lang){
@@ -367,7 +367,7 @@ function openProfile(){
 function saveProfile(){
  const p={name:$("profileName").value.trim(),email:$("profileEmail").value.trim(),education:$("profileEducation").value.trim()};
  localStorage.setItem("assistantProfile",JSON.stringify(p));
- $("profileStatus").textContent=currentLanguage==="te"?"à°ªà±à°°à±Šà°«à±ˆà°²à± à°ˆ à°¬à±à°°à±Œà°œà°°à±â€Œà°²à±‹ à°¸à±‡à°µà± à°…à°¯à°¿à°‚à°¦à°¿.":"Profile saved in this browser.";
+ $("profileStatus").textContent=currentLanguage==="te"?"ప్రొఫైల్ ఈ బ్రౌజర్‌లో సేవ్ అయింది.":"Profile saved in this browser.";
  closeModal("profileModal");
 }
 function openHelp(){$("helpModal").classList.add("open")}
@@ -379,7 +379,7 @@ localStorage.setItem("visits",visits);
 let activities=JSON.parse(localStorage.getItem("activities")||"[]");
 
 function activity(s){
- activities.unshift(new Date().toLocaleString()+" â€” "+s);
+ activities.unshift(new Date().toLocaleString()+" — "+s);
  activities=activities.slice(0,8);
  localStorage.setItem("activities",JSON.stringify(activities));
  updateDashboard();
@@ -447,7 +447,7 @@ $("chatInput").addEventListener("keydown",e=>{
 });
 function clearChat(){
  $("chatbox").innerHTML="";
- addMessage(currentLanguage==="te"?"à°šà°¾à°Ÿà± à°•à±à°²à°¿à°¯à°°à± à°…à°¯à°¿à°‚à°¦à°¿. à°ªà±à°°à°¶à±à°¨ à°…à°¡à°—à°‚à°¡à°¿!":"Chat cleared. Ask me a question!","bot");
+ addMessage(currentLanguage==="te"?"చాట్ క్లియర్ అయింది. ప్రశ్న అడగండి!":"Chat cleared. Ask me a question!","bot");
 }
 function speakText(t){
  if(!t)return;
@@ -467,7 +467,7 @@ function startVoice(){
  recognition.lang=currentLanguage==="te"?"te-IN":"en-IN";
  recognition.continuous=false;
  recognition.interimResults=false;
- $("voiceText").textContent=currentLanguage==="te"?"à°µà°¿à°‚à°Ÿà±à°¨à±à°¨à°¾à°¨à±...":"Listening...";
+ $("voiceText").textContent=currentLanguage==="te"?"వింటున్నాను...":"Listening...";
  recognition.onresult=async e=>{
   let text=e.results[0][0].transcript;
   $("voiceText").textContent=text;
@@ -484,7 +484,7 @@ async function processCommand(command){
  // Open Smart Tools directly
  if(/^(open\s+)?(smart\s+tools?|tools)$/.test(cmd)){
   showPage("tools");
-  const reply=currentLanguage==="te"?"à°¸à±à°®à°¾à°°à±à°Ÿà± à°Ÿà±‚à°²à±à°¸à± à°“à°ªà±†à°¨à± à°…à°¯à±à°¯à°¾à°¯à°¿.":"Smart Tools opened.";
+  const reply=currentLanguage==="te"?"స్మార్ట్ టూల్స్ ఓపెన్ అయ్యాయి.":"Smart Tools opened.";
   $("voiceReply").textContent=reply;
   speakText(reply);
   return;
@@ -495,7 +495,7 @@ async function processCommand(command){
     /^(open|show|launch)\s+(the\s+)?(calculator|calculation|calculations)$/.test(cmd)){
   showPage("tools");
   $("calcInput").focus();
-  const reply=currentLanguage==="te"?"à°•à°¾à°²à°¿à°•à±à°¯à±à°²à±‡à°Ÿà°°à± à°“à°ªà±†à°¨à± à°…à°¯à°¿à°‚à°¦à°¿. à°®à±€ à°²à±†à°•à±à°•à°¨à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿.":"Calculator opened. Enter your calculation.";
+  const reply=currentLanguage==="te"?"కాలిక్యులేటర్ ఓపెన్ అయింది. మీ లెక్కను నమోదు చేయండి.":"Calculator opened. Enter your calculation.";
   $("voiceReply").textContent=reply;
   speakText(reply);
   return;
@@ -508,7 +508,7 @@ async function processCommand(command){
   const unit=timerMatch[2];
   const seconds=unit.startsWith("min")?amount*60:amount;
   if(!Number.isFinite(seconds)||seconds<=0){
-   const reply=currentLanguage==="te"?"à°¦à°¯à°šà±‡à°¸à°¿ à°¸à°°à±ˆà°¨ à°Ÿà±ˆà°®à°°à± à°¸à°®à°¯à°¾à°¨à±à°¨à°¿ à°šà±†à°ªà±à°ªà°‚à°¡à°¿.":"Please provide a valid timer duration.";
+   const reply=currentLanguage==="te"?"దయచేసి సరైన టైమర్ సమయాన్ని చెప్పండి.":"Please provide a valid timer duration.";
    $("voiceReply").textContent=reply;
    speakText(reply);
    return;
@@ -516,7 +516,7 @@ async function processCommand(command){
   $("timerSeconds").value=seconds;
   startTimer();
   const reply=currentLanguage==="te"
-   ? (amount+(unit.startsWith("min")?" à°¨à°¿à°®à°¿à°·à°¾à°²":" à°¸à±†à°•à°¨à±à°²")+" à°Ÿà±ˆà°®à°°à± à°ªà±à°°à°¾à°°à°‚à°­à°®à±ˆà°‚à°¦à°¿.")
+   ? (amount+(unit.startsWith("min")?" నిమిషాల":" సెకన్ల")+" టైమర్ ప్రారంభమైంది.")
    : ("Timer started for "+amount+" "+unit+".");
   $("voiceReply").textContent=reply;
   speakText(reply);
@@ -616,7 +616,7 @@ async function createPlan(){
   let saved=JSON.parse(localStorage.getItem("studyTasks")||"[]");
   tasks.forEach(x=>saved.push({...x,done:false,id:Date.now()+Math.random()}));
   localStorage.setItem("studyTasks",JSON.stringify(saved));
-  showOutput("planOutput",tasks.map(x=>"Day "+x.day+": "+x.topic+" â€” "+x.hours+" hour(s)\n"+x.task).join("\n\n"));
+  showOutput("planOutput",tasks.map(x=>"Day "+x.day+": "+x.topic+" — "+x.hours+" hour(s)\n"+x.task).join("\n\n"));
   renderTasks();
   activity("Generated study plan");
  }catch(e){showOutput("planOutput",e.message)}
@@ -639,7 +639,7 @@ function renderTasks(){
    renderTasks();
    updateDashboard();
   };
-  l.append(c,document.createTextNode(" Day "+t.day+" â€” "+t.subject+": "+t.topic));
+  l.append(c,document.createTextNode(" Day "+t.day+" — "+t.subject+": "+t.topic));
   box.appendChild(l);
  });
  let done=tasks.filter(t=>t.done).length,pct=tasks.length?done/tasks.length*100:0;
@@ -750,8 +750,8 @@ function startTimer(){
   updateTimer();
   if(timerRemaining<=0){
    stopTimer();
-   $("timerOutput").textContent="â° Time is up!";
-   speakText(currentLanguage==="te"?"à°®à±€ à°Ÿà±ˆà°®à°°à± à°ªà±‚à°°à±à°¤à°¯à°¿à°‚à°¦à°¿.":"Your timer is complete.");
+   $("timerOutput").textContent="⏰ Time is up!";
+   speakText(currentLanguage==="te"?"మీ టైమర్ పూర్తయింది.":"Your timer is complete.");
    alert("Timer complete!");
   }
  },1000);
