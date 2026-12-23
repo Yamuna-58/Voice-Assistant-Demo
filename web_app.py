@@ -1,6 +1,7 @@
 
 from flask import Flask, render_template, request, jsonify
 from datetime import datetime
+from zoneinfo import ZoneInfo
 import ast
 import operator
 import random
@@ -176,10 +177,10 @@ def smart_answer(message, lang="en"):
         if key in low:
             return answer
     if "time" in low or "సమయం" in low:
-        now = datetime.now().strftime("%I:%M %p")
+        now = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%I:%M %p")
         return f"ఇప్పుడు సమయం {now}" if lang == "te" else f"The current time is {now}."
     if "date" in low or "తేదీ" in low:
-        today = datetime.now().strftime("%d %B %Y")
+        today = datetime.now(ZoneInfo("Asia/Kolkata")).strftime("%d %B %Y")
         return f"ఈరోజు తేదీ {today}" if lang == "te" else f"Today's date is {today}."
     if "joke" in low or "జోక్" in low:
         return "టీచర్: ఎందుకు ఆలస్యంగా వచ్చావు? 😄" if lang == "te" else "Why did the computer go to the doctor? Because it had a virus! 😄"
@@ -299,7 +300,7 @@ def command():
     cmd = clean_text(data.get("command") or data.get("message"), 500)
     q = cmd.lower()
     lang = "te" if data.get("lang") == "te" else "en"
-    now = datetime.now()
+    now = datetime.now(ZoneInfo("Asia/Kolkata"))
     reply, panel, action, seconds, url = "", None, None, None, None
 
     navigation = {
