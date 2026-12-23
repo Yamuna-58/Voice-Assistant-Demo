@@ -1,5 +1,4 @@
-
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -49,34 +48,87 @@ label{font-size:13px;font-weight:700;color:#46516a}
 .hidden{display:none}
 footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 @media(max-width:750px){.layout{display:block}nav{width:100%;display:flex;overflow-x:auto;border-right:0;border-bottom:1px solid var(--line)}nav button{min-width:125px;font-size:12px}main{padding:15px}header{padding:12px}}
+.header-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.header-actions button,.header-actions select{width:auto;margin:0;padding:8px 10px;font-size:12px}
+body.dark{--dark:#edf1fa;--muted:#aab5c8;--bg:#101827;--line:#2b3850;--white:#182438}
+body.dark header,body.dark nav,body.dark .card{background:#182438;color:var(--dark)}
+body.dark nav button{color:#c5cee0}
+body.dark nav button:hover,body.dark nav button.active{background:#302d58;color:#c7c1ff}
+body.dark input,body.dark textarea,body.dark select{background:#111c2e;color:#edf1fa;border-color:#394761}
+body.dark .output,body.dark .chatbox{background:#111c2e;color:#edf1fa;border-color:#394761}
+body.dark .bot{background:#1b2940;color:#edf1fa}
+body.dark .user{background:#38346b;color:#fff}
+body.dark button.secondary{background:#302d58;color:#d5d1ff}
+.modal-backdrop{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:20;align-items:center;justify-content:center;padding:16px}
+.modal-backdrop.open{display:flex}
+.modal{width:min(520px,100%);max-height:85vh;overflow:auto;background:var(--white);color:var(--dark);border-radius:14px;padding:22px;box-shadow:0 15px 50px #0004}
+.modal h2{margin:0 0 15px}
+.modal .close-row{display:flex;justify-content:flex-end;margin-top:12px}
+@media(max-width:750px){.header-actions{gap:5px}.header-actions button,.header-actions select{padding:7px;font-size:11px}.brand{font-size:17px}}
 </style>
 </head>
 <body>
 <header>
- <div class="brand">✦ AI Voice Assistant</div>
- <small id="clock"></small>
+ <div class="brand">âœ¦ AI Voice Assistant</div>
+ <div class="header-actions">
+  <button class="secondary" onclick="openProfile()" id="profileButton">ðŸ‘¤ Profile</button>
+  <button class="secondary" onclick="openHelp()" id="helpButton">â” Help</button>
+  <button class="secondary" onclick="toggleTheme()" id="themeButton">ðŸŒ™ Dark</button>
+  <select id="languageSelect" aria-label="Language" onchange="setLanguage(this.value)">
+   <option value="en">English</option><option value="te">à°¤à±†à°²à±à°—à±</option>
+  </select>
+  <small id="clock"></small>
+ </div>
 </header>
+
+<div class="modal-backdrop" id="profileModal" onclick="if(event.target===this)closeModal('profileModal')">
+ <div class="modal">
+  <h2 id="profileTitle">My Profile</h2>
+  <label for="profileName">Full Name</label><input id="profileName" placeholder="Enter your name">
+  <label for="profileEmail">Email</label><input id="profileEmail" type="email" placeholder="Enter your email">
+  <label for="profileEducation">Education / Role</label><input id="profileEducation" placeholder="Example: B.Tech ECE / Student">
+  <div class="close-row"><button class="secondary" onclick="closeModal('profileModal')" id="profileCancel">Cancel</button> <button onclick="saveProfile()" id="profileSave">Save Profile</button></div>
+  <p class="small" id="profileStatus"></p>
+ </div>
+</div>
+
+<div class="modal-backdrop" id="helpModal" onclick="if(event.target===this)closeModal('helpModal')">
+ <div class="modal">
+  <h2 id="helpTitle">Help & Instructions</h2>
+  <div id="helpContent">
+   <p><b>Voice Assistant:</b> Click Start Speaking, allow microphone access, and say commands such as â€œopen study modeâ€ or â€œwhat time is itâ€.</p>
+   <p><b>Smart AI Chat:</b> Type a question and click Send Message. Choose English or Telugu from the top language selector.</p>
+   <p><b>Study Mode:</b> Select your education level and subject, then ask a question.</p>
+   <p><b>Jobs & Careers:</b> Browse job categories or search for a role.</p>
+   <p><b>PDF Q&A:</b> Upload a text-based PDF and ask a question about it.</p>
+   <p><b>Smart Tools:</b> Use Calculator, Timer, Dictionary and Notes.</p>
+   <p><b>Other features:</b> Study Planner, Resume Builder, Coding Assistant, Quiz, Email Generator, Mock Interview and English Practice.</p>
+  </div>
+  <div class="close-row"><button onclick="closeModal('helpModal')" id="helpClose">Close</button></div>
+ </div>
+</div>
+
 <div class="layout">
 <nav id="nav">
-<button class="active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
-<button onclick="showPage('voice',this)">🎤 Voice Assistant</button>
-<button onclick="showPage('chat',this)">💬 Smart AI Chat</button>
-<button onclick="showPage('study',this)">📚 Study Mode</button>
-<button onclick="showPage('jobs',this)">💼 Jobs & Careers</button>
-<button onclick="showPage('planner',this)">📅 Study Planner</button>
-<button onclick="showPage('pdf',this)">📄 PDF Question Answering</button>
-<button onclick="showPage('resume',this)">📝 Resume Builder</button>
-<button onclick="showPage('coding',this)">💻 Coding Assistant</button>
-<button onclick="showPage('quiz',this)">🧠 Advanced Quiz</button>
-<button onclick="showPage('tools',this)">🛠 Smart Tools</button>
-<button onclick="showPage('email',this)">✉ Email Generator</button>
-<button onclick="showPage('interview',this)">🎯 Mock Interview</button>
-<button onclick="showPage('english',this)">🗣 English Practice</button>
+<button class="active" onclick="showPage('dashboard',this)">ðŸ  Dashboard</button>
+<button onclick="showPage('voice',this)">ðŸŽ¤ Voice Assistant</button>
+<button onclick="showPage('chat',this)">ðŸ’¬ Smart AI Chat</button>
+<button onclick="showPage('study',this)">ðŸ“š Study Mode</button>
+<button onclick="showPage('jobs',this)">ðŸ’¼ Jobs & Careers</button>
+<button onclick="showPage('planner',this)">ðŸ“… Study Planner</button>
+<button onclick="showPage('pdf',this)">ðŸ“„ PDF Question Answering</button>
+<button onclick="showPage('resume',this)">ðŸ“ Resume Builder</button>
+<button onclick="showPage('coding',this)">ðŸ’» Coding Assistant</button>
+<button onclick="showPage('quiz',this)">ðŸ§  Advanced Quiz</button>
+<button onclick="showPage('tools',this)">ðŸ›  Smart Tools</button>
+<button onclick="showPage('email',this)">âœ‰ Email Generator</button>
+<button onclick="showPage('interview',this)">ðŸŽ¯ Mock Interview</button>
+<button onclick="showPage('english',this)">ðŸ—£ English Practice</button>
 </nav>
 <main>
 
 <section class="page active" id="dashboard">
-<h1>Welcome to AI Voice Assistant 👋</h1>
+<h1>Welcome to AI Voice Assistant ðŸ‘‹</h1>
 <p class="sub">Your personal assistant for learning, careers and everyday tasks.</p>
 <div class="grid">
  <div class="card"><div class="metric" id="metricVisits">0</div><div class="metric-label">Pages visited</div></div>
@@ -87,14 +139,14 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div class="card">
 <h2>Project Features</h2>
 <div class="grid">
-<div>📚 Study Mode<br><span class="small">Education subjects and learning support</span></div>
-<div>💼 Career Guidance<br><span class="small">Multiple job categories and role search</span></div>
-<div>📄 PDF Q&A<br><span class="small">Ask questions from uploaded PDFs</span></div>
-<div>📅 Study Planner<br><span class="small">Create a day-wise learning schedule</span></div>
-<div>📝 Resume Builder<br><span class="small">Prepare a professional resume</span></div>
-<div>💻 Coding Assistant<br><span class="small">Basic programming examples</span></div>
-<div>🧠 Advanced Quiz<br><span class="small">Topic-based practice questions</span></div>
-<div>🎤 Voice Commands<br><span class="small">Use your browser microphone</span></div>
+<div>ðŸ“š Study Mode<br><span class="small">Education subjects and learning support</span></div>
+<div>ðŸ’¼ Career Guidance<br><span class="small">Multiple job categories and role search</span></div>
+<div>ðŸ“„ PDF Q&A<br><span class="small">Ask questions from uploaded PDFs</span></div>
+<div>ðŸ“… Study Planner<br><span class="small">Create a day-wise learning schedule</span></div>
+<div>ðŸ“ Resume Builder<br><span class="small">Prepare a professional resume</span></div>
+<div>ðŸ’» Coding Assistant<br><span class="small">Basic programming examples</span></div>
+<div>ðŸ§  Advanced Quiz<br><span class="small">Topic-based practice questions</span></div>
+<div>ðŸŽ¤ Voice Commands<br><span class="small">Use your browser microphone</span></div>
 </div>
 </div>
 <div class="card"><h2>Recent Activity</h2><div id="activity">No activity yet. Start using your assistant!</div></div>
@@ -103,7 +155,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <section class="page" id="voice">
 <h1>Voice Assistant</h1><p class="sub">Speak naturally. Allow microphone access when your browser asks.</p>
 <div class="card">
- <button onclick="startVoice()">🎤 Start Speaking</button>
+ <button onclick="startVoice()">ðŸŽ¤ Start Speaking</button>
  <button class="secondary" onclick="stopVoice()">Stop</button>
  <div class="output" id="voiceText">Your spoken command will appear here.</div>
  <div class="output" id="voiceReply">Assistant response will appear here.</div>
@@ -116,7 +168,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div class="card">
  <div class="chatbox" id="chatbox"><div class="msg bot">Hello! I am your AI Voice Assistant. Ask me anything.</div></div>
  <textarea id="chatInput" placeholder="Type your question..." rows="2"></textarea>
- <div class="row"><button onclick="sendChat()">Send Message</button><button class="secondary" onclick="speakText(lastReply)">🔊 Listen</button><button class="secondary" onclick="clearChat()">Clear Chat</button></div>
+ <div class="row"><button onclick="sendChat()">Send Message</button><button class="secondary" onclick="speakText(lastReply)">ðŸ”Š Listen</button><button class="secondary" onclick="clearChat()">Clear Chat</button></div>
 </div>
 </section>
 
@@ -140,7 +192,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <div id="jobResults" class="output hidden"></div>
 </div>
 <div class="card"><h2>Job Categories</h2><div id="jobCategories">Loading job categories...</div></div>
-<div class="card"><h2>Find Current Opportunities</h2><p class="small">Search for fresher opportunities on the web.</p><button onclick="jobWebSearch()">Search Jobs Online ↗</button></div>
+<div class="card"><h2>Find Current Opportunities</h2><p class="small">Search for fresher opportunities on the web.</p><button onclick="jobWebSearch()">Search Jobs Online â†—</button></div>
 </section>
 
 <section class="page" id="planner">
@@ -178,11 +230,10 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <label>Projects</label><textarea id="rProjects" placeholder="Project name and description"></textarea>
 <label>Career Objective</label><textarea id="rObjective" placeholder="Your career objective"></textarea>
 <button onclick="buildResume()">Generate Resume</button>
-<div id="resumeOutput" class="output hidden"></div>
+<div id="resumeOutput" class="output"></div>
 <button class="secondary" onclick="downloadResume()">Download Resume as TXT</button>
 </div>
 </section>
-
 <section class="page" id="coding">
 <h1>Coding Assistant</h1><p class="sub">Learn basic programming concepts with sample code.</p>
 <div class="card">
@@ -232,7 +283,7 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <button onclick="newInterview()">Get Question</button>
 <div id="interviewQuestion" class="output">Click the button to begin.</div>
 <label>Your answer</label><textarea id="interviewAnswer" placeholder="Type your answer here"></textarea>
-<button class="secondary" onclick="speakText(document.getElementById('interviewQuestion').textContent)">🔊 Listen to Question</button>
+<button class="secondary" onclick="speakText(document.getElementById('interviewQuestion').textContent)">ðŸ”Š Listen to Question</button>
 </div>
 </section>
 
@@ -243,21 +294,96 @@ footer{text-align:center;color:var(--muted);font-size:12px;padding:25px}
 <button onclick="newEnglishTopic()">New Topic</button>
 <h2>Practice Your Answer</h2><textarea id="englishAnswer" placeholder="Write your English answer here"></textarea>
 <button onclick="checkEnglish()">Check Basic Writing</button><div id="englishFeedback" class="output hidden"></div>
-<button class="secondary" onclick="startEnglishVoice()">🎤 Speak Answer</button>
+<button class="secondary" onclick="startEnglishVoice()">ðŸŽ¤ Speak Answer</button>
 </div>
 </section>
 
-<footer>AI Voice Assistant | Learning • Careers • Productivity</footer>
+<footer>AI Voice Assistant | Learning â€¢ Careers â€¢ Productivity</footer>
 </main>
 </div>
-
 <script>
 const $=id=>document.getElementById(id);
+
+let currentLanguage=localStorage.getItem("assistantLanguage")||"en";
+const uiTranslations={
+"Dashboard":"à°¡à°¾à°·à±â€Œà°¬à±‹à°°à±à°¡à±","Voice Assistant":"à°µà°¾à°¯à°¿à°¸à± à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±","Smart AI Chat":"à°¸à±à°®à°¾à°°à±à°Ÿà± AI à°šà°¾à°Ÿà±","Study Mode":"à°¸à±à°Ÿà°¡à±€ à°®à±‹à°¡à±","Jobs & Careers":"à°‰à°¦à±à°¯à±‹à°—à°¾à°²à± & à°•à±†à°°à±€à°°à±","Study Planner":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°²à°¾à°¨à°°à±","PDF Question Answering":"PDF à°ªà±à°°à°¶à±à°¨à°²à± & à°¸à°®à°¾à°§à°¾à°¨à°¾à°²à±","Resume Builder":"à°°à±†à°œà±à°¯à±‚à°®à± à°¬à°¿à°²à±à°¡à°°à±","Coding Assistant":"à°•à±‹à°¡à°¿à°‚à°—à± à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±","Advanced Quiz":"à°…à°¡à±à°µà°¾à°¨à±à°¸à±â€Œà°¡à± à°•à±à°µà°¿à°œà±","Smart Tools":"à°¸à±à°®à°¾à°°à±à°Ÿà± à°Ÿà±‚à°²à±à°¸à±","Email Generator":"à°ˆà°®à±†à°¯à°¿à°²à± à°œà°¨à°°à±‡à°Ÿà°°à±","Mock Interview":"à°®à°¾à°•à± à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚","English Practice":"à°‡à°‚à°—à±à°²à±€à°·à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à±",
+"Welcome to AI Voice Assistant ðŸ‘‹":"AI Voice Assistant à°•à± à°¸à±à°µà°¾à°—à°¤à°‚ ðŸ‘‹","Your personal assistant for learning, careers and everyday tasks.":"à°šà°¦à±à°µà±, à°•à±†à°°à±€à°°à± à°®à°°à°¿à°¯à± à°°à±‹à°œà±à°µà°¾à°°à±€ à°ªà°¨à±à°² à°•à±‹à°¸à°‚ à°®à±€ à°µà±à°¯à°•à±à°¤à°¿à°—à°¤ à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±.",
+"Pages visited":"à°¸à°‚à°¦à°°à±à°¶à°¿à°‚à°šà°¿à°¨ à°ªà±‡à°œà±€à°²à±","Chat questions":"à°šà°¾à°Ÿà± à°ªà±à°°à°¶à±à°¨à°²à±","Study tasks saved":"à°¸à±‡à°µà± à°šà±‡à°¸à°¿à°¨ à°¸à±à°Ÿà°¡à±€ à°Ÿà°¾à°¸à±à°•à±à°²à±","Quiz attempts":"à°•à±à°µà°¿à°œà± à°ªà±à°°à°¯à°¤à±à°¨à°¾à°²à±","Project Features":"à°ªà±à°°à°¾à°œà±†à°•à±à°Ÿà± à°«à±€à°šà°°à±à°²à±","Recent Activity":"à°‡à°Ÿà±€à°µà°²à°¿ à°•à°¾à°°à±à°¯à°•à°²à°¾à°ªà°¾à°²à±","No activity yet. Start using your assistant!":"à°‡à°‚à°•à°¾ à°•à°¾à°°à±à°¯à°•à°²à°¾à°ªà°¾à°²à± à°²à±‡à°µà±. à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±â€Œà°¨à± à°‰à°ªà°¯à±‹à°—à°¿à°‚à°šà°¡à°‚ à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿!",
+"Speak naturally. Allow microphone access when your browser asks.":"à°¸à°¹à°œà°‚à°—à°¾ à°®à°¾à°Ÿà±à°²à°¾à°¡à°‚à°¡à°¿. à°¬à±à°°à±Œà°œà°°à± à°…à°¡à°¿à°—à°¿à°¨à°ªà±à°ªà±à°¡à± à°®à±ˆà°•à±à°°à±‹à°«à±‹à°¨à± à°…à°¨à±à°®à°¤à°¿ à°‡à°µà±à°µà°‚à°¡à°¿.","ðŸŽ¤ Start Speaking":"ðŸŽ¤ à°®à°¾à°Ÿà±à°²à°¾à°¡à°Ÿà°‚ à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿","Stop":"à°†à°ªà°‚à°¡à°¿","Your spoken command will appear here.":"à°®à±€à°°à± à°®à°¾à°Ÿà±à°²à°¾à°¡à°¿à°¨ à°•à°®à°¾à°‚à°¡à± à°‡à°•à±à°•à°¡ à°•à°¨à°¿à°ªà°¿à°¸à±à°¤à±à°‚à°¦à°¿.","Assistant response will appear here.":"à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà± à°¸à°®à°¾à°§à°¾à°¨à°‚ à°‡à°•à±à°•à°¡ à°•à°¨à°¿à°ªà°¿à°¸à±à°¤à±à°‚à°¦à°¿.",
+"Ask questions about education, technology, careers and daily life.":"à°µà°¿à°¦à±à°¯, à°Ÿà±†à°•à±à°¨à°¾à°²à°œà±€, à°•à±†à°°à±€à°°à± à°®à°°à°¿à°¯à± à°°à±‹à°œà±à°µà°¾à°°à±€ à°µà°¿à°·à°¯à°¾à°² à°—à±à°°à°¿à°‚à°šà°¿ à°ªà±à°°à°¶à±à°¨à°²à± à°…à°¡à°—à°‚à°¡à°¿.","Type your question...":"à°®à±€ à°ªà±à°°à°¶à±à°¨ à°Ÿà±ˆà°ªà± à°šà±‡à°¯à°‚à°¡à°¿...","Send Message":"à°¸à°‚à°¦à±‡à°¶à°‚ à°ªà°‚à°ªà°‚à°¡à°¿","ðŸ”Š Listen":"ðŸ”Š à°µà°¿à°¨à°‚à°¡à°¿","Clear Chat":"à°šà°¾à°Ÿà± à°•à±à°²à°¿à°¯à°°à± à°šà±‡à°¯à°‚à°¡à°¿",
+"Explore subjects from 10th class to postgraduate level.":"10à°µ à°¤à°°à°—à°¤à°¿ à°¨à±à°‚à°šà°¿ à°ªà±€à°œà±€ à°µà°°à°•à± à°¸à°¬à±à°œà±†à°•à±à°Ÿà±à°²à°¨à± à°¤à±†à°²à±à°¸à±à°•à±‹à°‚à°¡à°¿.","Education Level":"à°µà°¿à°¦à±à°¯à°¾ à°¸à±à°¥à°¾à°¯à°¿","Intermediate Group":"à°‡à°‚à°Ÿà°°à±à°®à±€à°¡à°¿à°¯à°Ÿà± à°—à±à°°à±‚à°ªà±","Subjects":"à°¸à°¬à±à°œà±†à°•à±à°Ÿà±à°²à±","Ask a study question":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°°à°¶à±à°¨ à°…à°¡à°—à°‚à°¡à°¿","Example: Explain Python in simple words":"à°‰à°¦à°¾à°¹à°°à°£: Python à°¨à± à°¸à±à°²à°­à°‚à°—à°¾ à°µà°¿à°µà°°à°¿à°‚à°šà°‚à°¡à°¿","Ask Assistant":"à°…à°¸à°¿à°¸à±à°Ÿà±†à°‚à°Ÿà±â€Œà°¨à± à°…à°¡à°—à°‚à°¡à°¿",
+"Explore career options across software, hardware, government and other professional fields.":"à°¸à°¾à°«à±à°Ÿà±â€Œà°µà±‡à°°à±, à°¹à°¾à°°à±à°¡à±â€Œà°µà±‡à°°à±, à°ªà±à°°à°­à±à°¤à±à°µ à°®à°°à°¿à°¯à± à°‡à°¤à°° à°°à°‚à°—à°¾à°²à±à°²à±‹ à°•à±†à°°à±€à°°à± à°…à°µà°•à°¾à°¶à°¾à°²à°¨à± à°šà±‚à°¡à°‚à°¡à°¿.","Search job role":"à°‰à°¦à±à°¯à±‹à°—à°‚ à°•à±‹à°¸à°‚ à°µà±†à°¤à°•à°‚à°¡à°¿","Example: Python Developer":"à°‰à°¦à°¾à°¹à°°à°£: Python Developer","Search Roles":"à°‰à°¦à±à°¯à±‹à°—à°¾à°²à± à°µà±†à°¤à°•à°‚à°¡à°¿","Show All Categories":"à°…à°¨à±à°¨à°¿ à°µà°¿à°­à°¾à°—à°¾à°²à± à°šà±‚à°ªà°¿à°‚à°šà±","Job Categories":"à°‰à°¦à±à°¯à±‹à°— à°µà°¿à°­à°¾à°—à°¾à°²à±","Loading job categories...":"à°‰à°¦à±à°¯à±‹à°— à°µà°¿à°­à°¾à°—à°¾à°²à± à°²à±‹à°¡à± à°…à°µà±à°¤à±à°¨à±à°¨à°¾à°¯à°¿...",
+"Create a day-wise study schedule and track your progress.":"à°°à±‹à°œà±à°µà°¾à°°à±€ à°šà°¦à±à°µà± à°·à±†à°¡à±à°¯à±‚à°²à± à°¤à°¯à°¾à°°à± à°šà±‡à°¸à°¿ à°ªà±à°°à°—à°¤à°¿à°¨à°¿ à°Ÿà±à°°à°¾à°•à± à°šà±‡à°¯à°‚à°¡à°¿.","Subject":"à°¸à°¬à±à°œà±†à°•à±à°Ÿà±","Number of days":"à°°à±‹à°œà±à°² à°¸à°‚à°–à±à°¯","Study hours per day":"à°°à±‹à°œà±à°•à± à°šà°¦à°¿à°µà±‡ à°—à°‚à°Ÿà°²à±","Topics (comma separated)":"à°Ÿà°¾à°ªà°¿à°•à±à°¸à± (à°•à°¾à°®à°¾à°²à°¤à±‹ à°µà±‡à°°à± à°šà±‡à°¯à°‚à°¡à°¿)","Generate Study Plan":"à°¸à±à°Ÿà°¡à±€ à°ªà±à°²à°¾à°¨à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿","My Study Tasks":"à°¨à°¾ à°¸à±à°Ÿà°¡à±€ à°Ÿà°¾à°¸à±à°•à±à°²à±","No tasks yet.":"à°‡à°‚à°•à°¾ à°Ÿà°¾à°¸à±à°•à±à°²à± à°²à±‡à°µà±.",
+"Upload a text-based PDF and ask a question about its contents.":"à°Ÿà±†à°•à±à°¸à±à°Ÿà± à°‰à°¨à±à°¨ PDF à°…à°ªà±â€Œà°²à±‹à°¡à± à°šà±‡à°¸à°¿ à°¦à°¾à°¨à°¿ à°—à±à°°à°¿à°‚à°šà°¿ à°ªà±à°°à°¶à±à°¨ à°…à°¡à°—à°‚à°¡à°¿.","Select PDF file (maximum 10 MB)":"PDF à°«à±ˆà°²à± à°Žà°‚à°šà±à°•à±‹à°‚à°¡à°¿ (à°—à°°à°¿à°·à±à° à°‚ 10 MB)","Your question":"à°®à±€ à°ªà±à°°à°¶à±à°¨","What is the main topic of this document?":"à°ˆ à°¡à°¾à°•à±à°¯à±à°®à±†à°‚à°Ÿà±â€Œà°²à±‹ à°ªà±à°°à°§à°¾à°¨ à°µà°¿à°·à°¯à°‚ à°à°®à°¿à°Ÿà°¿?","Upload PDF & Ask":"PDF à°…à°ªà±â€Œà°²à±‹à°¡à± à°šà±‡à°¸à°¿ à°…à°¡à°—à°‚à°¡à°¿",
+"Fill in your details to generate a basic professional resume.":"à°ªà±à°°à±Šà°«à±†à°·à°¨à°²à± à°°à±†à°œà±à°¯à±‚à°®à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°¡à°¾à°¨à°¿à°•à°¿ à°®à±€ à°µà°¿à°µà°°à°¾à°²à± à°‡à°µà±à°µà°‚à°¡à°¿.","Full Name":"à°ªà±‚à°°à±à°¤à°¿ à°ªà±‡à°°à±","Phone":"à°«à±‹à°¨à±","Education":"à°µà°¿à°¦à±à°¯","Technical Skills":"à°Ÿà±†à°•à±à°¨à°¿à°•à°²à± à°¸à±à°•à°¿à°²à±à°¸à±","Projects":"à°ªà±à°°à°¾à°œà±†à°•à±à°Ÿà±à°²à±","Career Objective":"à°•à±†à°°à±€à°°à± à°²à°•à±à°·à±à°¯à°‚","Generate Resume":"à°°à±†à°œà±à°¯à±‚à°®à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿","Download Resume as TXT":"TXT à°—à°¾ à°¡à±Œà°¨à±â€Œà°²à±‹à°¡à± à°šà±‡à°¯à°‚à°¡à°¿",
+"Learn basic programming concepts with sample code.":"à°‰à°¦à°¾à°¹à°°à°£ à°•à±‹à°¡à±â€Œà°¤à±‹ à°ªà±à°°à°¾à°¥à°®à°¿à°• à°ªà±à°°à±‹à°—à±à°°à°¾à°®à°¿à°‚à°—à± à°¨à±‡à°°à±à°šà±à°•à±‹à°‚à°¡à°¿.","Programming Language":"à°ªà±à°°à±‹à°—à±à°°à°¾à°®à°¿à°‚à°—à± à°­à°¾à°·","Get Code Example":"à°•à±‹à°¡à± à°‰à°¦à°¾à°¹à°°à°£ à°ªà±Šà°‚à°¦à°‚à°¡à°¿",
+"Practice questions by topic and check your score.":"à°Ÿà°¾à°ªà°¿à°•à± à°ªà±à°°à°•à°¾à°°à°‚ à°ªà±à°°à°¶à±à°¨à°²à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¸à°¿ à°¸à±à°•à±‹à°°à± à°šà±‚à°¡à°‚à°¡à°¿.","Select Topic":"à°Ÿà°¾à°ªà°¿à°•à± à°Žà°‚à°šà±à°•à±‹à°‚à°¡à°¿","Start Quiz":"à°•à±à°µà°¿à°œà± à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿",
+"Useful everyday tools in one place.":"à°°à±‹à°œà±à°µà°¾à°°à±€ à°‰à°ªà°¯à±‹à°—à°•à°°à°®à±ˆà°¨ à°Ÿà±‚à°²à±à°¸à± à°’à°•à±‡à°šà±‹à°Ÿ.","Calculator":"à°•à°¾à°²à°¿à°•à±à°¯à±à°²à±‡à°Ÿà°°à±","Timer":"à°Ÿà±ˆà°®à°°à±","Dictionary":"à°¡à°¿à°•à±à°·à°¨à°°à±€","Notes":"à°¨à±‹à°Ÿà±à°¸à±","Calculate":"à°²à±†à°•à±à°•à°¿à°‚à°šà°‚à°¡à°¿","Start Timer":"à°Ÿà±ˆà°®à°°à± à°ªà±à°°à°¾à°°à°‚à°­à°¿à°‚à°šà°‚à°¡à°¿","Find Meaning":"à°…à°°à±à°¥à°‚ à°¤à±†à°²à±à°¸à±à°•à±‹à°‚à°¡à°¿","Save Notes":"à°¨à±‹à°Ÿà±à°¸à± à°¸à±‡à°µà± à°šà±‡à°¯à°‚à°¡à°¿","Load Notes":"à°¨à±‹à°Ÿà±à°¸à± à°²à±‹à°¡à± à°šà±‡à°¯à°‚à°¡à°¿",
+"Create a professional email draft.":"à°ªà±à°°à±Šà°«à±†à°·à°¨à°²à± à°ˆà°®à±†à°¯à°¿à°²à± à°¡à±à°°à°¾à°«à±à°Ÿà± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿.","Email purpose":"à°ˆà°®à±†à°¯à°¿à°²à± à°‰à°¦à±à°¦à±‡à°¶à±à°¯à°‚","Your name":"à°®à±€ à°ªà±‡à°°à±","Details":"à°µà°¿à°µà°°à°¾à°²à±","Generate Email":"à°ˆà°®à±†à°¯à°¿à°²à± à°¤à°¯à°¾à°°à± à°šà±‡à°¯à°‚à°¡à°¿","Copy Email":"à°ˆà°®à±†à°¯à°¿à°²à± à°•à°¾à°ªà±€ à°šà±‡à°¯à°‚à°¡à°¿",
+"Practice common interview questions.":"à°¸à°¾à°§à°¾à°°à°£ à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚ à°ªà±à°°à°¶à±à°¨à°²à°¨à± à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¯à°‚à°¡à°¿.","Choose interview area":"à°‡à°‚à°Ÿà°°à±à°µà±à°¯à±‚ à°µà°¿à°­à°¾à°—à°‚ à°Žà°‚à°šà±à°•à±‹à°‚à°¡à°¿","Get Question":"à°ªà±à°°à°¶à±à°¨ à°ªà±Šà°‚à°¦à°‚à°¡à°¿","Your answer":"à°®à±€ à°¸à°®à°¾à°§à°¾à°¨à°‚","ðŸ”Š Listen to Question":"ðŸ”Š à°ªà±à°°à°¶à±à°¨ à°µà°¿à°¨à°‚à°¡à°¿",
+"Practice speaking and improve your communication skills.":"à°®à°¾à°Ÿà±à°²à°¾à°¡à°Ÿà°‚ à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¸à°¿ à°•à°®à±à°¯à±‚à°¨à°¿à°•à±‡à°·à°¨à± à°®à±†à°°à±à°—à±à°ªà°°à°šà±à°•à±‹à°‚à°¡à°¿.","Daily Speaking Topic":"à°°à±‹à°œà±à°µà°¾à°°à±€ à°¸à±à°ªà±€à°•à°¿à°‚à°—à± à°Ÿà°¾à°ªà°¿à°•à±","New Topic":"à°•à±Šà°¤à±à°¤ à°Ÿà°¾à°ªà°¿à°•à±","Practice Your Answer":"à°®à±€ à°¸à°®à°¾à°§à°¾à°¨à°¾à°¨à±à°¨à°¿ à°ªà±à°°à°¾à°•à±à°Ÿà±€à°¸à± à°šà±‡à°¯à°‚à°¡à°¿","Write your English answer here":"à°®à±€ à°‡à°‚à°—à±à°²à±€à°·à± à°¸à°®à°¾à°§à°¾à°¨à°‚ à°‡à°•à±à°•à°¡ à°°à°¾à°¯à°‚à°¡à°¿","Check Basic Writing":"à°°à±ˆà°Ÿà°¿à°‚à°—à± à°šà±†à°•à± à°šà±‡à°¯à°‚à°¡à°¿","ðŸŽ¤ Speak Answer":"ðŸŽ¤ à°¸à°®à°¾à°§à°¾à°¨à°‚ à°®à°¾à°Ÿà±à°²à°¾à°¡à°‚à°¡à°¿",
+"Profile":"à°ªà±à°°à±Šà°«à±ˆà°²à±","Help":"à°¸à°¹à°¾à°¯à°‚","ðŸŒ™ Dark":"ðŸŒ™ à°¡à°¾à°°à±à°•à±","â˜€ï¸ Light":"â˜€ï¸ à°²à±ˆà°Ÿà±","My Profile":"à°¨à°¾ à°ªà±à°°à±Šà°«à±ˆà°²à±","Enter your name":"à°®à±€ à°ªà±‡à°°à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿","Enter your email":"à°®à±€ à°ˆà°®à±†à°¯à°¿à°²à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿","Example: B.Tech ECE / Student":"à°‰à°¦à°¾à°¹à°°à°£: B.Tech ECE / à°µà°¿à°¦à±à°¯à°¾à°°à±à°¥à°¿","Cancel":"à°°à°¦à±à°¦à±","Save Profile":"à°ªà±à°°à±Šà°«à±ˆà°²à± à°¸à±‡à°µà± à°šà±‡à°¯à°‚à°¡à°¿","Help & Instructions":"à°¸à°¹à°¾à°¯à°‚ & à°¸à±‚à°šà°¨à°²à±","Close":"à°®à±‚à°¸à°¿à°µà±‡à°¯à°‚à°¡à°¿"
+};
+
+function translatePage(){
+ document.documentElement.lang=currentLanguage==="te"?"te":"en";
+ document.querySelectorAll("body *").forEach(el=>{
+  if(el.children.length===0 && el.tagName!=="SCRIPT" && el.tagName!=="STYLE"){
+   if(!el.dataset.originalText)el.dataset.originalText=el.textContent;
+   const original=el.dataset.originalText.trim();
+   if(uiTranslations[original])el.textContent=currentLanguage==="te"?uiTranslations[original]:el.dataset.originalText;
+  }
+  if(el.hasAttribute("placeholder")){
+   if(!el.dataset.originalplaceholder)el.dataset.originalplaceholder=el.getAttribute("placeholder");
+   let v=el.dataset.originalplaceholder;
+   if(currentLanguage==="te"&&uiTranslations[v])el.setAttribute("placeholder",uiTranslations[v]);
+   else el.setAttribute("placeholder",v);
+  }
+ });
+ $("languageSelect").value=currentLanguage;
+ $("profileButton").textContent=currentLanguage==="te"?"ðŸ‘¤ à°ªà±à°°à±Šà°«à±ˆà°²à±":"ðŸ‘¤ Profile";
+ $("helpButton").textContent=currentLanguage==="te"?"â” à°¸à°¹à°¾à°¯à°‚":"â” Help";
+ $("themeButton").textContent=document.body.classList.contains("dark")?(currentLanguage==="te"?"â˜€ï¸ à°²à±ˆà°Ÿà±":"â˜€ï¸ Light"):(currentLanguage==="te"?"ðŸŒ™ à°¡à°¾à°°à±à°•à±":"ðŸŒ™ Dark");
+}
+
+function setLanguage(lang){
+ currentLanguage=lang==="te"?"te":"en";
+ localStorage.setItem("assistantLanguage",currentLanguage);
+ translatePage();
+}
+function toggleTheme(){
+ document.body.classList.toggle("dark");
+ localStorage.setItem("assistantTheme",document.body.classList.contains("dark")?"dark":"light");
+ translatePage();
+}
+function openProfile(){
+ const p=JSON.parse(localStorage.getItem("assistantProfile")||"{}");
+ $("profileName").value=p.name||"";
+ $("profileEmail").value=p.email||"";
+ $("profileEducation").value=p.education||"";
+ $("profileStatus").textContent="";
+ $("profileModal").classList.add("open");
+}
+function saveProfile(){
+ const p={name:$("profileName").value.trim(),email:$("profileEmail").value.trim(),education:$("profileEducation").value.trim()};
+ localStorage.setItem("assistantProfile",JSON.stringify(p));
+ $("profileStatus").textContent=currentLanguage==="te"?"à°ªà±à°°à±Šà°«à±ˆà°²à± à°ˆ à°¬à±à°°à±Œà°œà°°à±â€Œà°²à±‹ à°¸à±‡à°µà± à°…à°¯à°¿à°‚à°¦à°¿.":"Profile saved in this browser.";
+ closeModal("profileModal");
+}
+function openHelp(){$("helpModal").classList.add("open")}
+function closeModal(id){$(id).classList.remove("open")}
+
 let lastReply="",recognition=null,timerInterval=null,timerRemaining=0,quizData=null,resumeText="";
 let visits=Number(localStorage.getItem("visits")||0)+1;
 localStorage.setItem("visits",visits);
 let activities=JSON.parse(localStorage.getItem("activities")||"[]");
-function activity(s){activities.unshift(new Date().toLocaleString()+" — "+s);activities=activities.slice(0,8);localStorage.setItem("activities",JSON.stringify(activities));updateDashboard()}
+
+function activity(s){
+ activities.unshift(new Date().toLocaleString()+" â€” "+s);
+ activities=activities.slice(0,8);
+ localStorage.setItem("activities",JSON.stringify(activities));
+ updateDashboard();
+}
 function showPage(id,btn){
  document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));
  $(id).classList.add("active");
@@ -276,182 +402,393 @@ function updateDashboard(){
  $("metricQuiz").textContent=localStorage.getItem("quizCount")||0;
  $("activity").innerHTML=activities.length?activities.map(x=>"<p>"+escapeHTML(x)+"</p>").join(""):"No activity yet.";
 }
-function escapeHTML(s){return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
+function escapeHTML(s){
+ return String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
 async function api(url,options={}){
  const r=await fetch(url,options);
  let data={};try{data=await r.json()}catch(e){}
  if(!r.ok)throw new Error(data.error||"Request failed");
  return data;
 }
-function jsonPost(url,data){return api(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)})}
-function showOutput(id,text){$(id).textContent=text;$(id).classList.remove("hidden")}
+function jsonPost(url,data){
+ return api(url,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});
+}
+function showOutput(id,text){
+ $(id).textContent=text;
+ $(id).classList.remove("hidden");
+}
 function addMessage(text,type){
- const d=document.createElement("div");d.className="msg "+type;d.textContent=text;$("chatbox").appendChild(d);$("chatbox").scrollTop=$("chatbox").scrollHeight;
+ const d=document.createElement("div");
+ d.className="msg "+type;
+ d.textContent=text;
+ $("chatbox").appendChild(d);
+ $("chatbox").scrollTop=$("chatbox").scrollHeight;
 }
 async function sendChat(){
- const input=$("chatInput"),message=input.value.trim();if(!message)return;
- addMessage(message,"user");input.value="";
- try{const d=await jsonPost("/api/chat",{message,lang:"en"});lastReply=d.reply||d.response||"No response";addMessage(lastReply,"bot");}
- catch(e){lastReply="Unable to connect: "+e.message;addMessage(lastReply,"bot")}
- localStorage.setItem("chatCount",Number(localStorage.getItem("chatCount")||0)+1);activity("Asked Smart AI Chat");updateDashboard();
+ const input=$("chatInput"),message=input.value.trim();
+ if(!message)return;
+ addMessage(message,"user");
+ input.value="";
+ try{
+  const d=await jsonPost("/api/chat",{message,lang:currentLanguage});
+  lastReply=d.reply||d.response||"No response";
+  addMessage(lastReply,"bot");
+ }catch(e){
+  lastReply="Unable to connect: "+e.message;
+  addMessage(lastReply,"bot");
+ }
+ localStorage.setItem("chatCount",Number(localStorage.getItem("chatCount")||0)+1);
+ activity("Asked Smart AI Chat");
+ updateDashboard();
 }
-$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}});
-function clearChat(){$("chatbox").innerHTML="";addMessage("Chat cleared. Ask me a question!","bot")}
-function speakText(t){if(!t)return;if(!("speechSynthesis"in window)){alert("Speech is not supported in this browser.");return}speechSynthesis.cancel();let u=new SpeechSynthesisUtterance(t);u.lang="en-IN";speechSynthesis.speak(u)}
+$("chatInput").addEventListener("keydown",e=>{
+ if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();sendChat()}
+});
+function clearChat(){
+ $("chatbox").innerHTML="";
+ addMessage(currentLanguage==="te"?"à°šà°¾à°Ÿà± à°•à±à°²à°¿à°¯à°°à± à°…à°¯à°¿à°‚à°¦à°¿. à°ªà±à°°à°¶à±à°¨ à°…à°¡à°—à°‚à°¡à°¿!":"Chat cleared. Ask me a question!","bot");
+}
+function speakText(t){
+ if(!t)return;
+ if(!("speechSynthesis"in window)){alert("Speech is not supported in this browser.");return}
+ speechSynthesis.cancel();
+ let u=new SpeechSynthesisUtterance(t);
+ u.lang=currentLanguage==="te"?"te-IN":"en-IN";
+ speechSynthesis.speak(u);
+}
 function startVoice(){
  const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
- if(!SR){$("voiceReply").textContent="Voice recognition is not supported. Use Chrome browser.";return}
- recognition=new SR();recognition.lang="en-IN";recognition.continuous=false;recognition.interimResults=false;
- $("voiceText").textContent="Listening...";
- recognition.onresult=async e=>{let text=e.results[0][0].transcript;$("voiceText").textContent=text;await processCommand(text)};
+ if(!SR){
+  $("voiceReply").textContent="Voice recognition is not supported. Use Chrome browser.";
+  return;
+ }
+ recognition=new SR();
+ recognition.lang=currentLanguage==="te"?"te-IN":"en-IN";
+ recognition.continuous=false;
+ recognition.interimResults=false;
+ $("voiceText").textContent=currentLanguage==="te"?"à°µà°¿à°‚à°Ÿà±à°¨à±à°¨à°¾à°¨à±...":"Listening...";
+ recognition.onresult=async e=>{
+  let text=e.results[0][0].transcript;
+  $("voiceText").textContent=text;
+  await processCommand(text);
+ };
  recognition.onerror=e=>$("voiceReply").textContent="Microphone error: "+e.error;
  recognition.onend=()=>{};
  recognition.start();
 }
 function stopVoice(){if(recognition)recognition.stop()}
 async function processCommand(command){
+ const cmd=String(command||"").toLowerCase().trim();
+
+ // Open Smart Tools directly
+ if(/^(open\s+)?(smart\s+tools?|tools)$/.test(cmd)){
+  showPage("tools");
+  const reply=currentLanguage==="te"?"à°¸à±à°®à°¾à°°à±à°Ÿà± à°Ÿà±‚à°²à±à°¸à± à°“à°ªà±†à°¨à± à°…à°¯à±à°¯à°¾à°¯à°¿.":"Smart Tools opened.";
+  $("voiceReply").textContent=reply;
+  speakText(reply);
+  return;
+ }
+
+ // Open Calculator directly
+ if(/^(open\s+)?(calculator|calculation|calculate|calculations)$/.test(cmd) ||
+    /^(open|show|launch)\s+(the\s+)?(calculator|calculation|calculations)$/.test(cmd)){
+  showPage("tools");
+  $("calcInput").focus();
+  const reply=currentLanguage==="te"?"à°•à°¾à°²à°¿à°•à±à°¯à±à°²à±‡à°Ÿà°°à± à°“à°ªà±†à°¨à± à°…à°¯à°¿à°‚à°¦à°¿. à°®à±€ à°²à±†à°•à±à°•à°¨à± à°¨à°®à±‹à°¦à± à°šà±‡à°¯à°‚à°¡à°¿.":"Calculator opened. Enter your calculation.";
+  $("voiceReply").textContent=reply;
+  speakText(reply);
+  return;
+ }
+
+ // Timer examples: "set timer for 10 seconds", "start timer 2 minutes"
+ const timerMatch=cmd.match(/(?:set\s+(?:a\s+)?)?(?:start\s+)?timer\s*(?:for\s*)?(\d+)\s*(seconds?|secs?|sec|minutes?|mins?|min)\b/);
+ if(timerMatch){
+  const amount=Number(timerMatch[1]);
+  const unit=timerMatch[2];
+  const seconds=unit.startsWith("min")?amount*60:amount;
+  if(!Number.isFinite(seconds)||seconds<=0){
+   const reply=currentLanguage==="te"?"à°¦à°¯à°šà±‡à°¸à°¿ à°¸à°°à±ˆà°¨ à°Ÿà±ˆà°®à°°à± à°¸à°®à°¯à°¾à°¨à±à°¨à°¿ à°šà±†à°ªà±à°ªà°‚à°¡à°¿.":"Please provide a valid timer duration.";
+   $("voiceReply").textContent=reply;
+   speakText(reply);
+   return;
+  }
+  $("timerSeconds").value=seconds;
+  startTimer();
+  const reply=currentLanguage==="te"
+   ? (amount+(unit.startsWith("min")?" à°¨à°¿à°®à°¿à°·à°¾à°²":" à°¸à±†à°•à°¨à±à°²")+" à°Ÿà±ˆà°®à°°à± à°ªà±à°°à°¾à°°à°‚à°­à°®à±ˆà°‚à°¦à°¿.")
+   : ("Timer started for "+amount+" "+unit+".");
+  $("voiceReply").textContent=reply;
+  speakText(reply);
+  return;
+ }
+
+ // Send all other existing commands to Flask backend
  try{
- const d=await jsonPost("/api/command",{command,lang:"en"});
- $("voiceReply").textContent=d.reply||d.response||"Done.";
- if(d.panel)showPage(d.panel);
- if(d.action==="open_url"&&d.url)window.open(d.url,"_blank");
- if(d.action==="timer"&&d.seconds){$("timerSeconds").value=d.seconds;showPage("tools");startTimer()}
- speakText(d.reply||d.response||"");
- }catch(e){$("voiceReply").textContent=e.message}
+  const d=await jsonPost("/api/command",{command:command,lang:currentLanguage});
+  const reply=d.reply||d.response||"Done.";
+  $("voiceReply").textContent=reply;
+  if(d.panel)showPage(d.panel);
+  if(d.action==="open_url"&&d.url)window.open(d.url,"_blank");
+  if(d.action==="timer"&&d.seconds){
+   $("timerSeconds").value=d.seconds;
+   startTimer();
+  }
+  speakText(reply);
+ }catch(e){
+  $("voiceReply").textContent=e.message;
+ }
 }
 async function loadSubjects(){
  try{
- const d=await api("/api/catalog");let level=$("eduLevel").value;
- let data=d.education_levels||d.education||{};let subjects=data[level]||[];
- $("streamWrap").classList.toggle("hidden",level!=="Intermediate");
- if(level==="Intermediate")subjects=subjects[$("eduStream").value]||[];
- $("subjectList").innerHTML="";
- subjects.forEach(s=>{let b=document.createElement("button");b.className="secondary";b.textContent=s;b.onclick=()=>{$("studyQuestion").value="Explain "+s+" in simple words";};$("subjectList").appendChild(b)});
+  const d=await api("/api/catalog");
+  let level=$("eduLevel").value;
+  let data=d.education_levels||d.education||{};
+  let subjects=data[level]||[];
+  $("streamWrap").classList.toggle("hidden",level!=="Intermediate");
+  if(level==="Intermediate")subjects=subjects[$("eduStream").value]||[];
+  $("subjectList").innerHTML="";
+  subjects.forEach(s=>{
+   let b=document.createElement("button");
+   b.className="secondary";
+   b.textContent=s;
+   b.onclick=()=>{$("studyQuestion").value="Explain "+s+" in simple words";};
+   $("subjectList").appendChild(b);
+  });
  }catch(e){$("subjectList").textContent="Unable to load subjects: "+e.message}
 }
 async function askStudy(){
- let q=$("studyQuestion").value.trim();if(!q)return alert("Enter a question");
- try{let d=await jsonPost("/api/chat",{message:q,lang:"en"});showOutput("studyAnswer",d.reply||d.response);activity("Used Study Mode")}
- catch(e){showOutput("studyAnswer",e.message)}
+ let q=$("studyQuestion").value.trim();
+ if(!q)return alert("Enter a question");
+ try{
+  let d=await jsonPost("/api/chat",{message:q,lang:currentLanguage});
+  showOutput("studyAnswer",d.reply||d.response);
+  activity("Used Study Mode");
+ }catch(e){showOutput("studyAnswer",e.message)}
 }
 async function loadJobCategories(){
- let box=$("jobCategories");box.textContent="Loading...";
+ let box=$("jobCategories");
+ box.textContent="Loading...";
  try{
- let d=await api("/api/catalog"),jobs=d.job_categories||d.jobs||{};
- box.innerHTML="";
- Object.entries(jobs).forEach(([category,roles])=>{
-  let section=document.createElement("div");section.className="category";
-  let h=document.createElement("h3");h.textContent=category;section.appendChild(h);
-  let pills=document.createElement("div");pills.className="pills";
-  (Array.isArray(roles)?roles:[]).forEach(role=>{
-   let b=document.createElement("button");b.className="secondary";b.textContent=role;
-   b.onclick=()=>{$("jobSearch").value=role;searchJobs()};
-   pills.appendChild(b);
+  let d=await api("/api/catalog"),jobs=d.job_categories||d.jobs||{};
+  box.innerHTML="";
+  Object.entries(jobs).forEach(([category,roles])=>{
+   let section=document.createElement("div");
+   section.className="category";
+   let h=document.createElement("h3");
+   h.textContent=category;
+   section.appendChild(h);
+   let pills=document.createElement("div");
+   pills.className="pills";
+   (Array.isArray(roles)?roles:[]).forEach(role=>{
+    let b=document.createElement("button");
+    b.className="secondary";
+    b.textContent=role;
+    b.onclick=()=>{$("jobSearch").value=role;searchJobs()};
+    pills.appendChild(b);
+   });
+   section.appendChild(pills);
+   box.appendChild(section);
   });
-  section.appendChild(pills);box.appendChild(section);
- });
- if(!box.children.length)box.textContent="No categories received from server.";
+  if(!box.children.length)box.textContent="No categories received from server.";
  }catch(e){box.textContent="Could not load categories: "+e.message}
 }
 async function searchJobs(){
- let q=$("jobSearch").value.trim().toLowerCase();if(!q)return alert("Enter a job role");
+ let q=$("jobSearch").value.trim().toLowerCase();
+ if(!q)return alert("Enter a job role");
  try{
- let d=await jsonPost("/api/search",{type:"jobs",category:"",query:q});
- let results=d.results||[];
- showOutput("jobResults",results.length?results.join("\n"):"No exact role found. Try a broader keyword or click a category.");
+  let d=await jsonPost("/api/search",{type:"jobs",category:"",query:q});
+  let results=d.results||[];
+  showOutput("jobResults",results.length?results.join("\n"):"No exact role found. Try a broader keyword or click a category.");
  }catch(e){showOutput("jobResults",e.message)}
 }
-function jobWebSearch(){let q=$("jobSearch").value.trim()||"fresher jobs in India";window.open("https://www.google.com/search?q="+encodeURIComponent(q+" jobs for freshers"),"_blank")}
+function jobWebSearch(){
+ let q=$("jobSearch").value.trim()||"fresher jobs in India";
+ window.open("https://www.google.com/search?q="+encodeURIComponent(q+" jobs for freshers"),"_blank");
+}
 async function createPlan(){
- let subject=$("planSubject").value.trim();if(!subject)return alert("Enter subject");
+ let subject=$("planSubject").value.trim();
+ if(!subject)return alert("Enter subject");
  let topics=$("planTopics").value.split(",").map(x=>x.trim()).filter(Boolean);
  try{
- let d=await jsonPost("/api/study-plan",{subject,days:Number($("planDays").value),hours:Number($("planHours").value),topics});
- let tasks=d.plan||[];let saved=JSON.parse(localStorage.getItem("studyTasks")||"[]");
- tasks.forEach(x=>saved.push({...x,done:false,id:Date.now()+Math.random()}));
- localStorage.setItem("studyTasks",JSON.stringify(saved));showOutput("planOutput",tasks.map(x=>"Day "+x.day+": "+x.topic+" — "+x.hours+" hour(s)\n"+x.task).join("\n\n"));
- renderTasks();activity("Generated study plan");
+  let d=await jsonPost("/api/study-plan",{subject,days:Number($("planDays").value),hours:Number($("planHours").value),topics});
+  let tasks=d.plan||[];
+  let saved=JSON.parse(localStorage.getItem("studyTasks")||"[]");
+  tasks.forEach(x=>saved.push({...x,done:false,id:Date.now()+Math.random()}));
+  localStorage.setItem("studyTasks",JSON.stringify(saved));
+  showOutput("planOutput",tasks.map(x=>"Day "+x.day+": "+x.topic+" â€” "+x.hours+" hour(s)\n"+x.task).join("\n\n"));
+  renderTasks();
+  activity("Generated study plan");
  }catch(e){showOutput("planOutput",e.message)}
 }
 function renderTasks(){
- let tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]"),box=$("taskList");box.innerHTML="";
+ let tasks=JSON.parse(localStorage.getItem("studyTasks")||"[]"),box=$("taskList");
+ box.innerHTML="";
  if(!tasks.length)box.textContent="No tasks yet.";
  tasks.forEach((t,i)=>{
- let l=document.createElement("label");l.style.display="block";l.style.margin="10px 0";
- let c=document.createElement("input");c.type="checkbox";c.checked=!!t.done;c.style.width="auto";c.onchange=()=>{tasks[i].done=c.checked;localStorage.setItem("studyTasks",JSON.stringify(tasks));renderTasks();updateDashboard()};
- l.append(c,document.createTextNode(" Day "+t.day+" — "+t.subject+": "+t.topic));box.appendChild(l);
+  let l=document.createElement("label");
+  l.style.display="block";
+  l.style.margin="10px 0";
+  let c=document.createElement("input");
+  c.type="checkbox";
+  c.checked=!!t.done;
+  c.style.width="auto";
+  c.onchange=()=>{
+   tasks[i].done=c.checked;
+   localStorage.setItem("studyTasks",JSON.stringify(tasks));
+   renderTasks();
+   updateDashboard();
+  };
+  l.append(c,document.createTextNode(" Day "+t.day+" â€” "+t.subject+": "+t.topic));
+  box.appendChild(l);
  });
  let done=tasks.filter(t=>t.done).length,pct=tasks.length?done/tasks.length*100:0;
- $("taskProgress").style.width=pct+"%";$("taskProgressText").textContent=done+" of "+tasks.length+" tasks completed";
+ $("taskProgress").style.width=pct+"%";
+ $("taskProgressText").textContent=done+" of "+tasks.length+" tasks completed";
 }
 async function askPDF(){
  let file=$("pdfFile").files[0],question=$("pdfQuestion").value.trim();
- if(!file)return alert("Choose a PDF file");if(!question)return alert("Enter your question");
- let form=new FormData();form.append("file",file);form.append("question",question);
- try{let d=await api("/api/pdf",{method:"POST",body:form});showOutput("pdfAnswer",d.answer+"\n\nCharacters read: "+d.characters_read);activity("Asked a PDF question")}
- catch(e){showOutput("pdfAnswer",e.message)}
+ if(!file)return alert("Choose a PDF file");
+ if(!question)return alert("Enter your question");
+ let form=new FormData();
+ form.append("file",file);
+ form.append("question",question);
+ try{
+  let d=await api("/api/pdf",{method:"POST",body:form});
+  showOutput("pdfAnswer",d.answer+"\n\nCharacters read: "+d.characters_read);
+  activity("Asked a PDF question");
+ }catch(e){showOutput("pdfAnswer",e.message)}
 }
 async function buildResume(){
- let data={name:$("rName").value,email:$("rEmail").value,phone:$("rPhone").value,education:$("rEducation").value,skills:$("rSkills").value,projects:$("rProjects").value,objective:$("rObjective").value};
- try{let d=await jsonPost("/api/resume",data);resumeText=d.resume;showOutput("resumeOutput",resumeText);activity("Generated resume")}
- catch(e){showOutput("resumeOutput",e.message)}
+ let data={
+  name:$("rName").value,email:$("rEmail").value,phone:$("rPhone").value,
+  education:$("rEducation").value,skills:$("rSkills").value,
+  projects:$("rProjects").value,objective:$("rObjective").value
+ };
+ try{
+  let d=await jsonPost("/api/resume",data);
+  resumeText=d.resume;
+  showOutput("resumeOutput",resumeText);
+  activity("Generated resume");
+ }catch(e){showOutput("resumeOutput",e.message)}
 }
 function downloadResume(){
  if(!resumeText)return alert("Generate your resume first");
- let blob=new Blob([resumeText],{type:"text/plain"}),a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download="My_Resume.txt";a.click();URL.revokeObjectURL(a.href);
+ let blob=new Blob([resumeText],{type:"text/plain"});
+ let a=document.createElement("a");
+ a.href=URL.createObjectURL(blob);
+ a.download="My_Resume.txt";
+ a.click();
+ URL.revokeObjectURL(a.href);
 }
 async function askCoding(){
- let question=$("codeQuestion").value.trim();if(!question)return alert("Enter a coding question");
- try{let d=await jsonPost("/api/coding",{language:$("codeLanguage").value,question});showOutput("codeOutput",d.answer+"\n\n"+d.note);activity("Used Coding Assistant")}
- catch(e){showOutput("codeOutput",e.message)}
+ let question=$("codeQuestion").value.trim();
+ if(!question)return alert("Enter a coding question");
+ try{
+  let d=await jsonPost("/api/coding",{language:$("codeLanguage").value,question});
+  showOutput("codeOutput",d.answer+"\n\n"+d.note);
+  activity("Used Coding Assistant");
+ }catch(e){showOutput("codeOutput",e.message)}
 }
 async function startQuiz(){
- $("quizResult").classList.add("hidden");$("quizArea").innerHTML="Loading...";
+ $("quizResult").classList.add("hidden");
+ $("quizArea").innerHTML="Loading...";
  try{
- let topic=$("quizTopic").value,d=await api("/api/quiz"+(topic?"?topic="+encodeURIComponent(topic):""));
- quizData=d;let box=$("quizArea");box.innerHTML="";
- d.questions.forEach((q,i)=>{
- let div=document.createElement("div");div.className="question";
- let h=document.createElement("strong");h.textContent=(i+1)+". "+q.question;div.appendChild(h);
- q.options.forEach((o,j)=>{
- let l=document.createElement("label"),r=document.createElement("input");r.type="radio";r.name="q"+i;r.value=j;r.style.width="auto";
- l.append(r,document.createTextNode(" "+o));div.appendChild(l);
- });box.appendChild(div);
- });
- let b=document.createElement("button");b.textContent="Submit Quiz";b.onclick=submitQuiz;box.appendChild(b);activity("Started quiz");
+  let topic=$("quizTopic").value;
+  let d=await api("/api/quiz"+(topic?"?topic="+encodeURIComponent(topic):""));
+  quizData=d;
+  let box=$("quizArea");
+  box.innerHTML="";
+  d.questions.forEach((q,i)=>{
+   let div=document.createElement("div");
+   div.className="question";
+   let h=document.createElement("strong");
+   h.textContent=(i+1)+". "+q.question;
+   div.appendChild(h);
+   q.options.forEach((o,j)=>{
+    let l=document.createElement("label"),r=document.createElement("input");
+    r.type="radio";r.name="q"+i;r.value=j;r.style.width="auto";
+    l.append(r,document.createTextNode(" "+o));
+    div.appendChild(l);
+   });
+   box.appendChild(div);
+  });
+  let b=document.createElement("button");
+  b.textContent="Submit Quiz";
+  b.onclick=submitQuiz;
+  box.appendChild(b);
+  activity("Started quiz");
  }catch(e){$("quizArea").textContent=e.message}
 }
 async function submitQuiz(){
  if(!quizData)return;
- let answers=quizData.questions.map((q,i)=>{let a=document.querySelector('input[name="q'+i+'"]:checked');return a?Number(a.value):-1});
+ let answers=quizData.questions.map((q,i)=>{
+  let a=document.querySelector('input[name="q'+i+'"]:checked');
+  return a?Number(a.value):-1;
+ });
  try{
- let d=await jsonPost("/api/quiz/submit",{answers,answer_key:quizData.answer_key});
- showOutput("quizResult","Your Score: "+d.score+" / "+d.total+"\nPercentage: "+d.percent+"%");
- localStorage.setItem("quizCount",Number(localStorage.getItem("quizCount")||0)+1);updateDashboard();activity("Completed quiz");
+  let d=await jsonPost("/api/quiz/submit",{answers,answer_key:quizData.answer_key});
+  showOutput("quizResult","Your Score: "+d.score+" / "+d.total+"\nPercentage: "+d.percent+"%");
+  localStorage.setItem("quizCount",Number(localStorage.getItem("quizCount")||0)+1);
+  updateDashboard();
+  activity("Completed quiz");
  }catch(e){showOutput("quizResult",e.message)}
 }
 async function calculate(){
  let expression=$("calcInput").value;
- try{let d=await jsonPost("/api/calculate",{expression});showOutput("calcOutput","Result: "+d.result)}
- catch(e){showOutput("calcOutput",e.message)}
+ try{
+  let d=await jsonPost("/api/calculate",{expression});
+  showOutput("calcOutput","Result: "+d.result);
+ }catch(e){showOutput("calcOutput",e.message)}
 }
 function startTimer(){
- stopTimer();timerRemaining=Math.max(1,Number($("timerSeconds").value)||60);updateTimer();
- timerInterval=setInterval(()=>{timerRemaining--;updateTimer();if(timerRemaining<=0){stopTimer();$("timerOutput").textContent="⏰ Time is up!";speakText("Your timer is complete.");alert("Timer complete!")}},1000);
+ stopTimer();
+ timerRemaining=Math.max(1,Number($("timerSeconds").value)||60);
+ updateTimer();
+ timerInterval=setInterval(()=>{
+  timerRemaining--;
+  updateTimer();
+  if(timerRemaining<=0){
+   stopTimer();
+   $("timerOutput").textContent="â° Time is up!";
+   speakText(currentLanguage==="te"?"à°®à±€ à°Ÿà±ˆà°®à°°à± à°ªà±‚à°°à±à°¤à°¯à°¿à°‚à°¦à°¿.":"Your timer is complete.");
+   alert("Timer complete!");
+  }
+ },1000);
 }
-function updateTimer(){$("timerOutput").textContent="Time remaining: "+Math.floor(timerRemaining/60)+"m "+(timerRemaining%60)+"s"}
-function stopTimer(){if(timerInterval)clearInterval(timerInterval);timerInterval=null}
+function updateTimer(){
+ $("timerOutput").textContent="Time remaining: "+Math.floor(timerRemaining/60)+"m "+(timerRemaining%60)+"s";
+}
+function stopTimer(){
+ if(timerInterval)clearInterval(timerInterval);
+ timerInterval=null;
+}
 async function lookupWord(){
- let word=$("dictWord").value.trim();if(!word)return;
- try{let d=await api("/api/dictionary?word="+encodeURIComponent(word));showOutput("dictOutput",d.meaning||d.result)}
- catch(e){showOutput("dictOutput",e.message)}
+ let word=$("dictWord").value.trim();
+ if(!word)return;
+ try{
+  let d=await api("/api/dictionary?word="+encodeURIComponent(word));
+  showOutput("dictOutput",d.meaning||d.result);
+ }catch(e){showOutput("dictOutput",e.message)}
 }
-function saveNotes(){localStorage.setItem("assistantNotes",$("notesText").value);$("notesOutput").textContent="Notes saved on this browser."}
-function loadNotes(){$("notesText").value=localStorage.getItem("assistantNotes")||"";$("notesOutput").textContent="Notes loaded."}
-function copyText(id){let t=$(id).textContent;navigator.clipboard?.writeText(t).then(()=>alert("Copied!")).catch(()=>alert("Select and copy the text."))}
+function saveNotes(){
+ localStorage.setItem("assistantNotes",$("notesText").value);
+ $("notesOutput").textContent="Notes saved on this browser.";
+}
+function loadNotes(){
+ $("notesText").value=localStorage.getItem("assistantNotes")||"";
+ $("notesOutput").textContent="Notes loaded.";
+}
+function copyText(id){
+ let t=$(id).textContent;
+ navigator.clipboard?.writeText(t).then(()=>alert("Copied!")).catch(()=>alert("Select and copy the text."));
+}
 function generateEmail(){
- let type=$("emailType").value,name=$("emailName").value.trim()||"Your Name",details=$("emailDetails").value.trim()||"I would like to request your consideration.";
- let subject=type,body="Dear Sir/Madam,\n\nI am "+name+".\n\n"+details+"\n\nThank you for your time and consideration.\n\nRegards,\n"+name;
+ let type=$("emailType").value;
+ let name=$("emailName").value.trim()||"Your Name";
+ let details=$("emailDetails").value.trim()||"I would like to request your consideration.";
+ let subject=type;
+ let body="Dear Sir/Madam,\n\nI am "+name+".\n\n"+details+"\n\nThank you for your time and consideration.\n\nRegards,\n"+name;
  showOutput("emailOutput","Subject: "+subject+"\n\n"+body);
 }
 const interviewQuestions={
@@ -461,23 +798,43 @@ const interviewQuestions={
  Software:["What is SDLC?","What is an API?","Explain DBMS.","What is the difference between frontend and backend?","What is software testing?"],
  Freshers:["Tell me about your final-year project.","What did you learn during your studies?","Are you willing to learn new technologies?","Describe a challenge you solved.","Why are you interested in this role?"]
 };
-function newInterview(){let a=interviewQuestions[$("interviewArea").value],q=a[Math.floor(Math.random()*a.length)];$("interviewQuestion").textContent=q;$("interviewAnswer").value=""}
+function newInterview(){
+ let a=interviewQuestions[$("interviewArea").value];
+ let q=a[Math.floor(Math.random()*a.length)];
+ $("interviewQuestion").textContent=q;
+ $("interviewAnswer").value="";
+}
 const englishTopics=["Introduce yourself in English.","Describe your college and your favourite subject.","Explain your final-year project.","Talk about your career goals.","Describe a memorable day in your life.","What are your hobbies and interests?","Why is communication important?"];
-function newEnglishTopic(){$("englishTopic").textContent=englishTopics[Math.floor(Math.random()*englishTopics.length)];$("englishAnswer").value=""}
+function newEnglishTopic(){
+ $("englishTopic").textContent=englishTopics[Math.floor(Math.random()*englishTopics.length)];
+ $("englishAnswer").value="";
+}
 function checkEnglish(){
- let t=$("englishAnswer").value.trim();if(!t)return alert("Write your answer first");
+ let t=$("englishAnswer").value.trim();
+ if(!t)return alert("Write your answer first");
  let words=t.split(/\s+/).filter(Boolean).length,feedback="Word count: "+words+". ";
  feedback+=words<20?"Try to write a longer answer with complete sentences. ":"Good start! ";
  feedback+="Check spelling, grammar, capital letters and punctuation. Practice speaking your answer aloud.";
  showOutput("englishFeedback",feedback);
 }
 function startEnglishVoice(){
- const SR=window.SpeechRecognition||window.webkitSpeechRecognition;if(!SR)return alert("Use Chrome for speech recognition");
- let r=new SR();r.lang="en-IN";r.onresult=e=>$("englishAnswer").value+=" "+e.results[0][0].transcript;r.start();
+ const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+ if(!SR)return alert("Use Chrome for speech recognition");
+ let r=new SR();
+ r.lang=currentLanguage==="te"?"te-IN":"en-IN";
+ r.onresult=e=>$("englishAnswer").value+=" "+e.results[0][0].transcript;
+ r.start();
 }
+
+if(localStorage.getItem("assistantTheme")==="dark")document.body.classList.add("dark");
+translatePage();
 $("clock").textContent=new Date().toLocaleString();
 setInterval(()=>$("clock").textContent=new Date().toLocaleString(),30000);
-loadSubjects();loadJobCategories();loadNotes();renderTasks();updateDashboard();
+loadSubjects();
+loadJobCategories();
+loadNotes();
+renderTasks();
+updateDashboard();
 </script>
 </body>
 </html>
