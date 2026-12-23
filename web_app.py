@@ -304,6 +304,12 @@ def command():
     reply, panel, action, seconds, url = "", None, None, None, None
 
     navigation = {
+        "chat": ["smart ai chat", "open chat"],
+        "planner": ["study planner", "open planner"],
+        "pdf": ["pdf question answering", "pdf question", "open pdf"],
+        "resume": ["resume builder", "open resume"],
+        "coding": ["coding assistant", "open coding"],
+        "quiz": ["advanced quiz", "open advanced quiz", "open quiz"],
         "study": ["study mode", "open study", "చదువు"],
         "jobs": ["jobs", "career", "placement", "ఉద్యోగ"],
         "aptitude": ["aptitude"],

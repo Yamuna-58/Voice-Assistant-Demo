@@ -481,7 +481,23 @@ function stopVoice(){if(recognition)recognition.stop()}
 async function processCommand(command){
  const cmd=String(command||"").toLowerCase().trim();
 
- // Open Smart Tools directly
+ // DIRECT VOICE PAGE NAVIGATION
+const pageRoutes = [
+ ["smart ai chat","chat"], ["study planner","planner"],
+ ["pdf question answering","pdf"], ["pdf question","pdf"],
+ ["resume builder","resume"], ["coding assistant","coding"], ["advanced quiz","quiz"]
+];
+const matchedPage = pageRoutes.find(([name]) =>
+ cmd === name || cmd === "open " + name ||
+ cmd === "show " + name || cmd === "launch " + name
+);
+if(matchedPage){
+ showPage(matchedPage[1]);
+ $("voiceReply").textContent = "Opening " + matchedPage[0] + ".";
+ return;
+}
+
+// Open Smart Tools directly
  if(/^(open\s+)?(smart\s+tools?|tools)$/.test(cmd)){
   showPage("tools");
   const reply=currentLanguage==="te"?"స్మార్ట్ టూల్స్ ఓపెన్ అయ్యాయి.":"Smart Tools opened.";
@@ -835,6 +851,18 @@ loadJobCategories();
 loadNotes();
 renderTasks();
 updateDashboard();
-</script>
+
+// NAV CLICK ROUTING FIX
+document.getElementById("nav")?.addEventListener("click", function(e){
+ const btn=e.target.closest("button");
+ if(!btn) return;
+ const match=(btn.getAttribute("onclick")||"").match(/showPage\('([^']+)'/);
+ if(!match) return;
+ e.preventDefault();
+ e.stopImmediatePropagation();
+ showPage(match[1],btn);
+}, true);
+
+ </script>
 </body>
 </html>
